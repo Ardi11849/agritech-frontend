@@ -1,0 +1,346 @@
+export type AppLocale = 'id' | 'en';
+
+export interface DictionaryEntry {
+  id: string;
+  en: string;
+}
+
+export interface ModuleBilingualMeta {
+  id: string;
+  en: string;
+  keywords: string[];
+}
+
+export interface HybridTranslationResult {
+  text: string;
+  noTranslate: boolean;
+}
+
+/**
+ * Kamus bilingual inti (Lapisan 1: Native Agritech Glossary)
+ * Menjamin istilah agronomi, pilar, menu utama, dan UI core 100% presisi dan bebas halusinasi penerjemah DOM.
+ */
+export const DICTIONARY = {
+  // --- Pilar & Navigasi Utama ---
+  main_navigation: { id: 'Navigasi Utama', en: 'Main Navigation' },
+  dashboard: { id: 'Dashboard', en: 'Dashboard' },
+  overview: { id: 'Overview', en: 'Overview' },
+  masters: { id: 'Masters', en: 'Masters' },
+  plan: { id: 'Plan', en: 'Plan' },
+  production: { id: 'Production', en: 'Production' },
+  finance: { id: 'Finance', en: 'Finance' },
+  reports: { id: 'Reports', en: 'Reports' },
+
+  // --- Modul Standar ---
+  planting_sessions: { id: 'Sesi Tanam', en: 'Planting Sessions' },
+  daily_readings: { id: 'Catatan Harian', en: 'Daily Readings' },
+  inventory: { id: 'Inventori & Gudang', en: 'Inventory & Warehouse' },
+  plants: { id: 'Tanaman', en: 'Plants' },
+  locations: { id: 'Lokasi', en: 'Locations' },
+  installations: { id: 'Instalasi', en: 'Installations' },
+  items: { id: 'Barang & Kategori', en: 'Items & Categories' },
+  suppliers: { id: 'Pemasok', en: 'Suppliers' },
+  customers: { id: 'Pelanggan', en: 'Customers' },
+  users: { id: 'Pengguna', en: 'Users' },
+  roles: { id: 'Hak Akses & Peran', en: 'Roles & Permissions' },
+  modules: { id: 'Modul Sistem', en: 'System Modules' },
+  // --- Pilar Plan & SOP ---
+  sop: { id: 'SOP Kebun', en: 'Farm SOP' },
+  sop_full: { id: 'Standard Operating Procedures (SOP)', en: 'Standard Operating Procedures (SOP)' },
+  sop_desc: { id: 'Repositori standar kerja dan panduan operasional budidaya kebun berstruktur versi', en: 'Versioned repository of standard operational procedures and farm cultivation guidelines' },
+  tasks: { id: 'Tugas & Kanban', en: 'Tasks & Kanban' },
+  tasks_desc: { id: 'Distribusi dan monitoring tugas lapangan dengan alur kerja Agile Kanban', en: 'Field task distribution and tracking with Agile Kanban workflow' },
+  create_sop: { id: 'Buat SOP Baru', en: 'Create New SOP' },
+  create_task: { id: 'Tambah Tugas', en: 'Add Task' },
+  total_sops: { id: 'Total Dokumen SOP', en: 'Total SOP Documents' },
+  published_sops: { id: 'SOP Published', en: 'Published SOPs' },
+  draft_sops: { id: 'SOP Draft / Archived', en: 'Draft / Archived SOPs' },
+  total_steps: { id: 'Total Langkah Prosedur', en: 'Total Procedure Steps' },
+  step_count: { id: 'Langkah Prosedur', en: 'Procedure Steps' },
+  step_number: { id: 'Langkah', en: 'Step' },
+  instruction: { id: 'Instruksi Kerja', en: 'Work Instruction' },
+  notes_warning: { id: 'Catatan / Peringatan', en: 'Notes / Warnings' },
+  read_checklist: { id: 'Baca Checklist', en: 'Read Checklist' },
+  total_tasks: { id: 'Total Tugas', en: 'Total Tasks' },
+  completed_tasks: { id: 'Tugas Selesai', en: 'Completed Tasks' },
+  overdue_tasks: { id: 'Tugas Terlambat', en: 'Overdue Tasks' },
+  velocity: { id: 'Velocity Story Points', en: 'Story Point Velocity' },
+  story_points: { id: 'Story Points', en: 'Story Points' },
+  due_date: { id: 'Tenggat Waktu', en: 'Due Date' },
+  assigned_to: { id: 'Ditugaskan Ke', en: 'Assigned To' },
+  session_link: { id: 'Terkait Sesi Tanam', en: 'Linked Planting Session' },
+  sop_link: { id: 'Panduan SOP', en: 'Linked SOP Guide' },
+  priority: { id: 'Prioritas', en: 'Priority' },
+  overdue: { id: 'Terlambat', en: 'Overdue' },
+  kanban_view: { id: 'Papan Kanban', en: 'Kanban Board' },
+  table_view: { id: 'Tabel List', en: 'Table List' },
+  kanban_open: { id: 'Open', en: 'Open' },
+  kanban_set_sp: { id: 'Set Story Point', en: 'Set Story Point' },
+  kanban_in_progress: { id: 'In Progress', en: 'In Progress' },
+  kanban_resolve: { id: 'Resolve', en: 'Resolve' },
+  kanban_in_review: { id: 'In Review', en: 'In Review' },
+  kanban_complete: { id: 'Complete', en: 'Complete' },
+
+  // --- Pilar Finance & Pembelian ---
+  purchases_title: { id: 'Pembelian & Pengadaan Sarana', en: 'Purchases & Procurement' },
+  purchases_subtitle: { id: 'Pencatatan nota pembelian barang, alokasi biaya HPP, dan sinkronisasi stok', en: 'Procurement invoice records, COGS allocation, and inventory stock sync' },
+  purchase_number: { id: 'Nomor Nota', en: 'Invoice Number' },
+  supplier: { id: 'Pemasok / Vendor', en: 'Supplier / Vendor' },
+  item_name: { id: 'Nama Barang', en: 'Item Name' },
+  unit_price: { id: 'Harga Satuan', en: 'Unit Price' },
+  subtotal: { id: 'Subtotal', en: 'Subtotal' },
+  global_discount: { id: 'Diskon Global Nota', en: 'Global Invoice Discount' },
+  global_shipping: { id: 'Ongkir Global Nota', en: 'Global Invoice Shipping' },
+  total_amount: { id: 'Total Pembayaran', en: 'Total Amount' },
+  allocation_type: { id: 'Tipe Alokasi HPP', en: 'COGS Allocation Type' },
+  allocation_direct: { id: 'Biaya Langsung (Sesi)', en: 'Direct Cost (Session)' },
+  allocation_shared: { id: 'Biaya Bersama (Amortisasi)', en: 'Shared Cost (Amortized)' },
+  allocation_asset: { id: 'Aset Tetap (Penyusutan)', en: 'Fixed Asset (Depreciated)' },
+  allocation_days: { id: 'Durasi Alokasi (Hari)', en: 'Allocation Days' },
+  daily_rate: { id: 'Laju Alokasi Harian', en: 'Daily Allocation Rate' },
+  effective_unit_cost: { id: 'Harga Pokok Efektif', en: 'Effective Unit Cost' },
+
+  // --- Penjualan & Piutang ---
+  sales_title: { id: 'Penjualan Hasil Panen & Piutang', en: 'Harvest Sales & Receivables' },
+  sales_subtitle: { id: 'Pencatatan transaksi penjualan panen, monitoring piutang dagang, dan subsidi', en: 'Harvest sales transaction logging, accounts receivable, and shipping subsidies' },
+  sale_number: { id: 'Nomor Faktur Penjualan', en: 'Sales Invoice Number' },
+  customer: { id: 'Pelanggan / Pembeli', en: 'Customer / Buyer' },
+  requested_qty: { id: 'Kuantitas Dipesan', en: 'Requested Quantity' },
+  realized_qty: { id: 'Kuantitas Dikirim', en: 'Realized Quantity' },
+  fulfillment_rate: { id: 'Pemenuhan Pesanan', en: 'Fulfillment Rate' },
+  sales_channel: { id: 'Kanal Penjualan', en: 'Sales Channel' },
+  shipping_by: { id: 'Ongkir Ditanggung Oleh', en: 'Shipping Borne By' },
+  shipping_by_buyer: { id: 'Pembeli (Ditagihkan)', en: 'Buyer (Invoiced)' },
+  shipping_by_seller: { id: 'Penjual (Subsidi)', en: 'Seller (Subsidized)' },
+  net_proceeds: { id: 'Penerimaan Kas Bersih', en: 'Net Proceeds' },
+  status_order: { id: 'Pesanan Masuk', en: 'Order' },
+  status_realized: { id: 'Terealisasi', en: 'Realized' },
+  payment_paid: { id: 'Lunas', en: 'Paid' },
+  payment_receivable: { id: 'Piutang', en: 'Receivable' },
+  mark_as_paid: { id: 'Tandai Lunas', en: 'Mark as Paid' },
+  mark_as_realized: { id: 'Realisasikan Pesanan', en: 'Realize Order' },
+  tax: { id: 'Pajak & Fiskal', en: 'Tax & Fiscal' },
+  audit: { id: 'Audit Trail Sistem', en: 'System Audit Trail' },
+  ai_audit: { id: 'AI Audit Cerdas', en: 'AI Smart Audit' },
+
+  // --- Analisa HPP & Unit Economics ---
+  hpp_title: { id: 'Analisa HPP & Profitabilitas', en: 'COGS & Profitability Analysis' },
+  hpp_subtitle: { id: 'Evaluasi realisasi harga pokok produksi, alokasi lubang tanam, dan unit economics', en: 'Evaluation of actual cost of goods sold, hole allocation, and unit economics' },
+  cogs: { id: 'Harga Pokok Produksi (HPP)', en: 'Cost of Goods Sold (COGS)' },
+  direct_cost: { id: 'Biaya Langsung', en: 'Direct Cost' },
+  allocated_shared_cost: { id: 'Alokasi Biaya Bersama', en: 'Allocated Shared Cost' },
+  allocated_asset_cost: { id: 'Penyusutan Aset', en: 'Asset Depreciation Cost' },
+  allocated_cost: { id: 'Biaya Alokasi Prorata', en: 'Allocated Prorated Cost' },
+  total_hpp: { id: 'Total HPP', en: 'Total COGS' },
+  cost_per_kg: { id: 'Biaya Produksi / Kg', en: 'Production Cost / Kg' },
+  net_revenue_per_kg: { id: 'Harga Jual Bersih / Kg', en: 'Net Selling Price / Kg' },
+  profit_per_kg: { id: 'Margin Laba / Kg', en: 'Profit Margin / Kg' },
+  profit_margin: { id: 'Margin Keuntungan', en: 'Profit Margin' },
+  net_profit: { id: 'Laba Bersih', en: 'Net Profit' },
+  net_loss: { id: 'Rugi Bersih', en: 'Net Loss' },
+  waste_percentage: { id: 'Tingkat Mortalitas', en: 'Mortality Rate' },
+  effective_yield: { id: 'Hasil Panen Efektif', en: 'Effective Yield' },
+  lock_snapshot: { id: 'Kunci Snapshot Finansial', en: 'Lock Financial Snapshot' },
+
+  // --- Perpajakan UMKM ---
+  tax_title: { id: 'Manajemen Perpajakan UMKM', en: 'MSME Tax Management' },
+  tax_subtitle: { id: 'Kalkulasi PPh Final UMKM otomatis, monitoring tenggat jatuh tempo, dan NTPN', en: 'Automatic MSME Final Tax calculation, deadline monitoring, and NTPN' },
+  tax_rate: { id: 'Tarif Pajak', en: 'Tax Rate' },
+  tax_amount: { id: 'Tagihan Pajak', en: 'Tax Bill Amount' },
+  gross_revenue: { id: 'Omzet Bruto Realisasi', en: 'Gross Realized Turnover' },
+  tax_period: { id: 'Masa Pajak', en: 'Tax Period' },
+  deadline_date: { id: 'Tenggat Jatuh Tempo', en: 'Due Date' },
+  days_remaining: { id: 'Sisa Hari', en: 'Days Remaining' },
+  tax_paid: { id: 'Lunas Setor', en: 'Paid' },
+  tax_unpaid: { id: 'Belum Disetor', en: 'Unpaid' },
+  billing_code: { id: 'Kode Billing / NTPN', en: 'Billing Code / NTPN' },
+  payment_date: { id: 'Tanggal Setor', en: 'Payment Date' },
+  record_tax_payment: { id: 'Catat Pelunasan Pajak', en: 'Record Tax Payment' },
+  tax_settings: { id: 'Pengaturan Tarif Pajak', en: 'Tax Rate Settings' },
+  tax_warning_h7: { id: 'Segera Setor (H-7)', en: 'Urgent Payment (H-7)' },
+  tax_overdue: { id: 'Jatuh Tempo Terlewat', en: 'Tax Overdue' },
+
+  // --- Istilah Agronomi & Gudang Spesifik ---
+  hst: { id: 'HST', en: 'DAT' }, // Hari Setelah Tanam <-> Days After Transplanting
+  dat: { id: 'HST', en: 'DAT' },
+  air_toren: { id: 'Air Toren', en: 'Nutrient Tank Water' },
+  lubang_tanam: { id: 'Lubang Tanam', en: 'Planting Holes' },
+  stok_opname: { id: 'Stok Opname', en: 'Stock Take' },
+  hpp: { id: 'HPP', en: 'COGS' }, // Harga Pokok Penjualan <-> Cost of Goods Sold
+  fase_semai: { id: 'Fase Semai', en: 'Nursery Phase' },
+  fase_vegetatif: { id: 'Fase Vegetatif', en: 'Vegetative Phase' },
+  fase_generatif: { id: 'Fase Generatif', en: 'Generative Phase' },
+  fase_panen: { id: 'Fase Panen', en: 'Harvest Phase' },
+  target_panen: { id: 'Target Panen', en: 'Harvest Target' },
+  survival_rate: { id: 'Tingkat Kelangsungan Hidup', en: 'Survival Rate' },
+  mortality: { id: 'Mortalitas', en: 'Mortality' },
+  saleable: { id: 'Hasil Layak Jual', en: 'Saleable Yield' },
+
+  // --- UI Core ---
+  system_online: { id: 'Sistem Online', en: 'System Online' },
+  search_menu: { id: 'Cari menu...', en: 'Search menu...' },
+  search_placeholder: { id: 'Cari menu atau navigasi modul...', en: 'Search menu or module navigation...' },
+  menu_search_results: { id: 'Hasil Pencarian Menu', en: 'Menu Search Results' },
+  modules_found: { id: 'modul ditemukan', en: 'modules found' },
+  no_matching_menu: { id: 'Tidak ada menu atau modul yang cocok dengan kata kunci', en: 'No matching menu or module found for keyword' },
+  try_other_keywords: { id: 'Coba cari dengan istilah lain dalam Bahasa Indonesia atau Inggris.', en: 'Try searching with other terms in Indonesian or English.' },
+  nav_hints: { id: 'Navigasi: [↑ / ↓ Pindah] [↵ Buka] [ESC Batal]', en: 'Navigation: [↑ / ↓ Move] [↵ Open] [ESC Cancel]' },
+  selected_hint: { id: 'Tekan Enter untuk membuka', en: 'Press Enter to open' },
+  welcome_back: { id: 'Selamat Datang', en: 'Welcome Back' },
+  sign_in_sub: { id: 'Masuk untuk mengelola operasional kebun cerdas Anda.', en: 'Sign in to manage your smart farm operations.' },
+  open_dashboard: { id: 'Buka Dashboard', en: 'Open Dashboard' },
+  sign_in: { id: 'Masuk ke Dashboard', en: 'Sign In to Dashboard' },
+  sign_out: { id: 'Keluar', en: 'Sign Out' },
+  home: { id: 'Home', en: 'Home' },
+  features: { id: 'Fitur', en: 'Features' },
+  loading: { id: 'Memuat...', en: 'Loading...' },
+  save: { id: 'Simpan', en: 'Save' },
+  cancel: { id: 'Batal', en: 'Cancel' },
+  close: { id: 'Tutup', en: 'Close' },
+} as const;
+
+export type DictionaryKey = keyof typeof DICTIONARY;
+
+/**
+ * Peta sinonim bilingual & kata kunci pencarian per rute modul
+ * Memungkinkan pengguna mencari modul dengan kata kunci ID maupun EN (Simulasi 2 PRD).
+ */
+export const MODULE_SYNONYMS: Record<string, ModuleBilingualMeta> = {
+  '/dashboard': {
+    id: 'Dashboard',
+    en: 'Dashboard',
+    keywords: ['dashboard', 'ringkasan', 'overview', 'beranda', 'home', 'kpi', 'metrik'],
+  },
+  '/production/sessions': {
+    id: 'Sesi Tanam',
+    en: 'Planting Sessions',
+    keywords: ['sesi', 'tanam', 'sessions', 'planting', 'musim', 'batch', 'hst', 'dat', 'panen', 'bibit', 'produksi'],
+  },
+  '/production/daily-readings': {
+    id: 'Catatan Harian',
+    en: 'Daily Readings',
+    keywords: ['catatan', 'harian', 'daily', 'readings', 'telemetri', 'sensor', 'ppm', 'ph', 'suhu', 'nutrisi', 'monitoring', 'input'],
+  },
+  '/production/inventory': {
+    id: 'Inventori & Gudang',
+    en: 'Inventory & Warehouse',
+    keywords: ['inventori', 'inventory', 'gudang', 'warehouse', 'stok', 'stock', 'opname', 'take', 'saldo', 'mutasi', 'kartu'],
+  },
+  '/masters/plant': {
+    id: 'Tanaman & Varietas',
+    en: 'Plants & Varieties',
+    keywords: ['tanaman', 'plant', 'varietas', 'variety', 'benih', 'bibit', 'nutrisi', 'parameter', 'target'],
+  },
+  '/masters/locations': {
+    id: 'Lokasi Kebun',
+    en: 'Farm Locations',
+    keywords: ['lokasi', 'location', 'lahan', 'greenhouse', 'zona', 'blok', 'kebun', 'farm'],
+  },
+  '/masters/installations': {
+    id: 'Unit Instalasi',
+    en: 'Installation Units',
+    keywords: ['instalasi', 'installation', 'meja', 'nft', 'rak', 'sistem', 'lubang'],
+  },
+  '/masters/items': {
+    id: 'Katalog Barang',
+    en: 'Item Catalog',
+    keywords: ['barang', 'items', 'kategori', 'category', 'produk', 'alat', 'pupuk', 'sku'],
+  },
+  '/masters/suppliers': {
+    id: 'Pemasok & Vendor',
+    en: 'Suppliers & Vendors',
+    keywords: ['pemasok', 'supplier', 'vendor', 'kontak', 'rekanan'],
+  },
+  '/masters/customers': {
+    id: 'Pelanggan & Pembeli',
+    en: 'Customers & Buyers',
+    keywords: ['pelanggan', 'customer', 'buyer', 'pembeli', 'klien'],
+  },
+  '/masters/users': {
+    id: 'Pengguna Sistem',
+    en: 'System Users',
+    keywords: ['pengguna', 'user', 'operator', 'akun', 'login', 'admin'],
+  },
+  '/masters/roles': {
+    id: 'Peran & Hak Akses',
+    en: 'Roles & Permissions',
+    keywords: ['peran', 'role', 'hak', 'akses', 'permission', 'rbac'],
+  },
+  '/masters/modules': {
+    id: 'Modul Sistem',
+    en: 'System Modules',
+    keywords: ['modul', 'module', 'menu', 'navigasi', 'sistem', 'pengaturan'],
+  },
+  '/plan/sop': {
+    id: 'SOP Kebun',
+    en: 'Farm SOP',
+    keywords: ['sop', 'prosedur', 'standar', 'panduan', 'langkah', 'instruksi', 'versi', 'checklist'],
+  },
+  '/plan/tasks': {
+    id: 'Tugas & Kanban',
+    en: 'Tasks & Kanban',
+    keywords: ['tugas', 'tasks', 'kanban', 'papan', 'story points', 'sp', 'prioritas', 'overdue', 'tenggat', 'agile'],
+  },
+  '/finance/purchases': {
+    id: 'Pembelian & Pengadaan',
+    en: 'Purchases & Procurement',
+    keywords: ['pembelian', 'purchases', 'pengadaan', 'procurement', 'nota', 'supplier', 'pemasok', 'biaya', 'cost', 'alokasi', 'direct', 'shared', 'asset'],
+  },
+  '/finance/sales': {
+    id: 'Penjualan Panen',
+    en: 'Harvest Sales',
+    keywords: ['penjualan', 'sales', 'panen', 'harvest', 'invoice', 'piutang', 'receivable', 'lunas', 'paid', 'customer', 'omzet', 'revenue', 'subsidi'],
+  },
+  '/finance/hpp': {
+    id: 'Analisa HPP',
+    en: 'COGS Analysis',
+    keywords: ['hpp', 'cogs', 'analisa', 'analysis', 'realisasi', 'rhpp', 'profit', 'laba', 'rugi', 'margin', 'unit', 'economics', 'biaya'],
+  },
+  '/finance/tax': {
+    id: 'Perpajakan UMKM',
+    en: 'MSME Tax',
+    keywords: ['pajak', 'tax', 'pph', 'final', 'umkm', 'fiskal', 'omzet', 'billing', 'ntpn', 'jatuh', 'tempo'],
+  },
+};
+
+/**
+ * Normalisasi teks untuk pencarian kamus
+ */
+const normalizeText = (text: string): string => {
+  return text.trim().toLowerCase().replace(/[\s\-_]+/g, '_');
+};
+
+/**
+ * Mencari terjemahan suatu teks dari kamus inti Lapisan 1.
+ * Jika ditemukan, kembalikan hasil terjemahan dengan flag noTranslate=true agar terlindungi dari mutasi DOM Google.
+ */
+export const resolveHybridTranslation = (
+  rawText: string,
+  lang: AppLocale
+): HybridTranslationResult => {
+  if (!rawText) return { text: '', noTranslate: false };
+
+  const normKey = normalizeText(rawText);
+
+  if (normKey in DICTIONARY) {
+    const entry = DICTIONARY[normKey as DictionaryKey];
+    return {
+      text: entry[lang],
+      noTranslate: true,
+    };
+  }
+
+  // Cek pencarian kata per kata untuk istilah agronomi umum
+  const lower = rawText.toLowerCase();
+  if (lower === 'hst') return { text: lang === 'en' ? 'DAT' : 'HST', noTranslate: true };
+  if (lower === 'dat') return { text: lang === 'en' ? 'DAT' : 'HST', noTranslate: true };
+  if (lower === 'hpp') return { text: lang === 'en' ? 'COGS' : 'HPP', noTranslate: true };
+  if (lower === 'stok opname') return { text: lang === 'en' ? 'Stock Take' : 'Stok Opname', noTranslate: true };
+  if (lower === 'lubang tanam') return { text: lang === 'en' ? 'Planting Holes' : 'Lubang Tanam', noTranslate: true };
+
+  // Fallback: Jika tidak ada di kamus prioritas, biarkan teks asli dan serahkan ke Lapisan 2 (Auto-DOM)
+  return {
+    text: rawText,
+    noTranslate: false,
+  };
+};

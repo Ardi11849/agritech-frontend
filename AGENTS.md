@@ -1,9 +1,14 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Project Rules: Agritech API
 
-# This is NOT the Next.js you know
+## Tech Stack
+- Bahasa: Next.Js, Typescript, React, Tailwind
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Aturan Wajib (DO)
+- Jika ada code berulang wajib membuat helper untuk di pakai di lain waktu.
+- Wajib menambahkan di code penting.
+- Aturan Struktur Folder: `src/modules/{nama_module}/services` (Digunakan untuk API), `src/modules/{nama_module}/views` (Digunakan untuk halaman), `src/modules/{nama_module}/components` (Digunakan untuk component), `src/modules/{nama_module}/config` (Digunakan untuk config), `src/modules/{nama_module}/hooks` (Digunakan untuk hook), `src/modules/{nama_module}/types` (Digunakan untuk type), `src/modules/{nama_module}/utils` (Digunakan untuk utils), `src/modules/{nama_module}/validations` (Digunakan untuk validation).
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Larangan (DON'T)
+- DILARANG mengedit file di luar folder `agritech-frontend/`.
+- DILARANG membaca atau mencari file di `agritech-api/`.
 
-<!-- END:nextjs-agent-rules -->
