@@ -28,8 +28,18 @@ export function useHppList() {
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [filterLocation, setFilterLocation] = useState('');
   const [filterStatus, setFilterStatus] = useState<'' | 'Active' | 'Completed'>('');
+
+  // Debounce search query ~300ms untuk mencegah pemanggilan API per karakter (QA MINOR-FE-01)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   const fetchHppData = useCallback(async () => {
     setIsLoading(true);
@@ -38,7 +48,7 @@ export function useHppList() {
       const res = await hppService.getHppAnalysis({
         location_id: filterLocation || undefined,
         status: filterStatus || undefined,
-        search: searchQuery.trim() || undefined,
+        search: debouncedSearch.trim() || undefined,
       });
 
       if (res.data) {
@@ -52,7 +62,7 @@ export function useHppList() {
     } finally {
       setIsLoading(false);
     }
-  }, [filterLocation, filterStatus, searchQuery]);
+  }, [filterLocation, filterStatus, debouncedSearch]);
 
   useEffect(() => {
     let isMounted = true;
@@ -77,7 +87,7 @@ export function useHppList() {
       .getHppAnalysis({
         location_id: filterLocation || undefined,
         status: filterStatus || undefined,
-        search: searchQuery.trim() || undefined,
+        search: debouncedSearch.trim() || undefined,
       })
       .then((res) => {
         if (!isMounted) return;
@@ -99,7 +109,7 @@ export function useHppList() {
     return () => {
       isMounted = false;
     };
-  }, [filterLocation, filterStatus, searchQuery]);
+  }, [filterLocation, filterStatus, debouncedSearch]);
 
   const handleResetFilters = () => {
     setSearchQuery('');

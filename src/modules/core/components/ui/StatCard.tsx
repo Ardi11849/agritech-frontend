@@ -80,7 +80,7 @@ export const StatCard = ({
         <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 truncate" title={title}>
           {title}
         </p>
-        <h3 translate="no" className="notranslate text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+        <h3 translate="no" className="notranslate text-2xl md:text-3xl font-extrabold text-white tracking-tight whitespace-nowrap overflow-hidden text-ellipsis" title={String(value)}>
           {value}
         </h3>
         {(trend?.label || subtext) && (

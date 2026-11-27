@@ -84,8 +84,12 @@ export const DashboardHeader = ({
       let formattedLabel =
         seg.charAt(0).toUpperCase() + seg.slice(1).replace(/-/g, ' ');
 
-      // Format custom identifiers (e.g. session IDs, plant IDs)
-      if (seg.startsWith('ses_') || (seg.length > 20 && !seg.includes('-'))) {
+      // Format akronim & identifier khusus (HPP, SOP, dsb.)
+      if (seg.toLowerCase() === 'hpp') {
+        formattedLabel = 'HPP';
+      } else if (seg.toLowerCase() === 'sop') {
+        formattedLabel = 'SOP';
+      } else if (seg.startsWith('ses_') || (seg.length > 20 && !seg.includes('-'))) {
         formattedLabel = 'Detail Sesi';
       }
 

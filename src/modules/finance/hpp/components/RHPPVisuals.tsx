@@ -20,7 +20,9 @@ export const RHPPVisuals: React.FC<RHPPVisualsProps> = ({ summary }) => {
 
       <div className="space-y-2">
         <div className="flex justify-between text-xs text-slate-300 font-mono">
-          <span>Struktur Biaya HPP ({summary.total_hpp.toLocaleString('id-ID', { minimumFractionDigits: 2 })})</span>
+          <span>
+            Struktur Biaya HPP (Rp {summary.total_hpp.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})
+          </span>
           <div className="flex gap-4 text-[11px]">
             <span className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />

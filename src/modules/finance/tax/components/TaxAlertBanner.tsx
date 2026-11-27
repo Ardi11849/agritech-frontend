@@ -55,6 +55,34 @@ export const TaxAlertBanner: React.FC<TaxAlertBannerProps> = ({
   }
 
   if (alertStatus === 'OVERDUE') {
+    const isZeroTax = (estimatedTaxAmount || 0) <= 0;
+
+    if (isZeroTax) {
+      return (
+        <div className="p-4 rounded-2xl bg-slate-800/60 border border-slate-700 text-slate-300 flex items-center justify-between text-xs">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl bg-slate-700 flex items-center justify-center text-slate-400">
+              <FaClock className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="font-bold text-sm text-slate-200 block">
+                Masa Pajak {monthName} {periodYear} (Nihil / Rp 0)
+              </span>
+              <span>
+                Jatuh tempo pada <strong className="text-white">{deadlineDate}</strong>. Tidak terdapat transaksi penjualan realized pada masa pajak ini, sehingga tagihan pajak nihil (Rp 0,00).
+              </span>
+            </div>
+          </div>
+          <span
+            translate="no"
+            className="notranslate font-mono font-bold text-slate-400 px-3 py-1 rounded-lg bg-slate-800 border border-slate-700"
+          >
+            NIHIL
+          </span>
+        </div>
+      );
+    }
+
     return (
       <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-300 flex items-center justify-between text-xs animate-pulse">
         <div className="flex items-center gap-3">

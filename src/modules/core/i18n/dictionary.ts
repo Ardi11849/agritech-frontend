@@ -123,6 +123,46 @@ export const DICTIONARY = {
   audit: { id: 'Audit Trail Sistem', en: 'System Audit Trail' },
   ai_audit: { id: 'AI Audit Cerdas', en: 'AI Smart Audit' },
 
+  // --- Pilar 5: Laporan, Audit Trail, & AI Audit ---
+  reports_title: { id: 'Laporan Keuangan & Arus Kas', en: 'Financial & Cashflow Report' },
+  reports_subtitle: { id: 'Rekapitulasi pemasukan penjualan dan pengeluaran belanja sarana kebun', en: 'Summary of harvest sales inflow and farm procurement outflow' },
+  general_ledger: { id: 'Buku Besar Arus Kas', en: 'Cashflow General Ledger' },
+  total_inflow: { id: 'Total Pemasukan Kas', en: 'Total Cash Inflow' },
+  total_outflow: { id: 'Total Pengeluaran Kas', en: 'Total Cash Outflow' },
+  net_cashflow: { id: 'Arus Kas Bersih', en: 'Net Cashflow' },
+  cashflow_margin: { id: 'Margin Arus Kas', en: 'Cashflow Margin' },
+  export_csv: { id: 'Ekspor CSV', en: 'Export CSV' },
+  print_report: { id: 'Cetak Laporan', en: 'Print Report' },
+  realized_only_hint: { id: 'Hanya Penjualan Realized', en: 'Realized Sales Only' },
+  inflow_entry: { id: 'Pemasukan', en: 'Inflow' },
+  outflow_entry: { id: 'Pengeluaran', en: 'Outflow' },
+
+  // --- Pilar 5: Audit Trail ---
+  audit_title: { id: 'Jejak Audit Aktivitas Sistem', en: 'System Activity Audit Trail' },
+  audit_subtitle: { id: 'Rekam jejak perubahan data, mutasi transaksi, dan keamanan sistem', en: 'History of data changes, transaction mutations, and system security' },
+  audit_diff: { id: 'Perbandingan Data (Diff)', en: 'Data Comparison (Diff)' },
+  old_data: { id: 'Data Sebelumnya (Before)', en: 'Previous Data (Before)' },
+  new_data: { id: 'Data Terbaru (After)', en: 'Current Data (After)' },
+  performed_by: { id: 'Dilakukan Oleh', en: 'Performed By' },
+  ip_address: { id: 'Alamat IP', en: 'IP Address' },
+  refresh_logs: { id: 'Perbarui Log', en: 'Refresh Logs' },
+
+  // --- Pilar 5: AI Audit Intelligence ---
+  ai_audit_title: { id: 'AI Audit & Deteksi Anomali', en: 'AI Audit & Anomaly Detection' },
+  ai_audit_subtitle: { id: 'Pemindaian cerdas anomali harga beli, HPP, margin tipis, dan stok kritis', en: 'Smart scanning for price spikes, COGS leaks, low margins, and critical stock' },
+  health_score: { id: 'Skor Kesehatan Sistem', en: 'System Health Score' },
+  run_scan: { id: 'Jalankan Pemindaian', en: 'Run Anomaly Scan' },
+  last_scanned: { id: 'Pemindaian Terakhir', en: 'Last Scanned' },
+  critical_issue: { id: 'Masalah Kritis', en: 'Critical Issue' },
+  warning_issue: { id: 'Peringatan Operasional', en: 'Operational Warning' },
+  optimization_issue: { id: 'Peluang Optimasi', en: 'Optimization Opportunity' },
+  financial_impact: { id: 'Estimasi Dampak Finansial', en: 'Estimated Financial Impact' },
+  ai_recommendation: { id: 'Rekomendasi Tindakan AI', en: 'AI Actionable Recommendation' },
+  investigate: { id: 'Investigasi Masalah', en: 'Investigate Issue' },
+  system_healthy: { id: 'Sistem Sangat Sehat', en: 'System Very Healthy' },
+  system_needs_attention: { id: 'Perlu Atensi Operasional', en: 'Needs Operational Attention' },
+  system_critical: { id: 'Status Kritis', en: 'Critical Condition' },
+
   // --- Analisa HPP & Unit Economics ---
   hpp_title: { id: 'Analisa HPP & Profitabilitas', en: 'COGS & Profitability Analysis' },
   hpp_subtitle: { id: 'Evaluasi realisasi harga pokok produksi, alokasi lubang tanam, dan unit economics', en: 'Evaluation of actual cost of goods sold, hole allocation, and unit economics' },
@@ -300,6 +340,21 @@ export const MODULE_SYNONYMS: Record<string, ModuleBilingualMeta> = {
     id: 'Perpajakan UMKM',
     en: 'MSME Tax',
     keywords: ['pajak', 'tax', 'pph', 'final', 'umkm', 'fiskal', 'omzet', 'billing', 'ntpn', 'jatuh', 'tempo'],
+  },
+  '/reports/summary': {
+    id: 'Laporan Arus Kas',
+    en: 'Cashflow Summary',
+    keywords: ['laporan', 'reports', 'arus kas', 'cashflow', 'buku besar', 'ledger', 'inflow', 'outflow', 'pemasukan', 'pengeluaran', 'saldo', 'rekapitulasi'],
+  },
+  '/reports/audit': {
+    id: 'Audit Trail Sistem',
+    en: 'System Audit Trail',
+    keywords: ['audit', 'trail', 'log', 'aktivitas', 'mutasi', 'history', 'riwayat', 'diff', 'perubahan', 'security', 'keamanan'],
+  },
+  '/reports/ai-audit': {
+    id: 'AI Audit Cerdas',
+    en: 'AI Smart Audit',
+    keywords: ['ai', 'audit', 'anomali', 'anomaly', 'health score', 'diagnostik', 'intelligence', 'kebocoran', 'fraud', 'rugi', 'spike'],
   },
 };
 
