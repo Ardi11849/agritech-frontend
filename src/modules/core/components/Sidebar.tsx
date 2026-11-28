@@ -70,7 +70,7 @@ export const Sidebar = ({ moduleGroups, isOpen, onClose, user }: SidebarProps) =
       className={`
         fixed inset-y-0 left-0 z-50 w-[260px] border-r border-[#1e293b]
         flex flex-col shadow-2xl transition-transform duration-300 ease-in-out
-        lg:translate-x-0 lg:static lg:inset-0
+        lg:translate-x-0 lg:static lg:h-full lg:max-h-full lg:flex-shrink-0
         ${isOpen ? 'translate-x-0' : '-translate-x-full'}
       `}
       style={{ backgroundColor: '#111827' }}

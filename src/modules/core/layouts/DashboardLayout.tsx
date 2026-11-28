@@ -19,10 +19,16 @@ export const DashboardLayout = ({ children, moduleGroups, user }: DashboardLayou
 
   useEffect(() => {
     document.title = 'AgriTech — Smart Aeroponic ERP';
+    document.documentElement.classList.add('overflow-hidden');
+    document.body.classList.add('overflow-hidden');
+    return () => {
+      document.documentElement.classList.remove('overflow-hidden');
+      document.body.classList.remove('overflow-hidden');
+    };
   }, []);
 
   return (
-    <div className="min-h-screen flex text-slate-100 font-sans" style={{ backgroundColor: '#0B1121' }}>
+    <div className="h-screen w-full flex text-slate-100 font-sans overflow-hidden" style={{ backgroundColor: '#0B1121' }}>
       
       {/* Mobile Backdrop */}
       {isSidebarOpen && (
@@ -40,7 +46,7 @@ export const DashboardLayout = ({ children, moduleGroups, user }: DashboardLayou
         user={user}
       />
       
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         <DashboardHeader
           onMenuClick={() => setIsSidebarOpen(true)}
           moduleGroups={moduleGroups}

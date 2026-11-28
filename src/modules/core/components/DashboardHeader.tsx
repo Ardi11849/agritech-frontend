@@ -117,7 +117,7 @@ export const DashboardHeader = ({
   return (
     <>
       <header
-        className="h-16 border-b border-[#1e293b] flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 shadow-md backdrop-blur-md"
+        className="h-16 flex-shrink-0 border-b border-[#1e293b] flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 shadow-md backdrop-blur-md"
         style={{ backgroundColor: '#0B1121' }}
       >
         {/* Left: Mobile Toggle & Breadcrumbs */}
