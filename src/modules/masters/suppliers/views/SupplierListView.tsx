@@ -180,8 +180,14 @@ export const SupplierListView = () => {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-emerald-500 text-white font-medium text-sm shadow-xl shadow-emerald-500/20 flex items-center gap-2 animate-in slide-in-from-bottom-2 duration-200">
-          <span>✓</span>
+        <div
+          className={`fixed bottom-6 right-6 z-[100] px-4 py-3 rounded-xl font-medium text-sm shadow-xl flex items-center gap-2.5 backdrop-blur-md animate-in slide-in-from-bottom-2 duration-200 ${
+            toastMessage.startsWith('Gagal') || toastMessage.startsWith('Error')
+              ? 'bg-[#2A1219]/95 border border-rose-500/50 text-rose-200 shadow-rose-950/40'
+              : 'bg-[#0F2922]/95 border border-emerald-500/40 text-emerald-200 shadow-emerald-950/40'
+          }`}
+        >
+          <span className="font-bold">{toastMessage.startsWith('Gagal') || toastMessage.startsWith('Error') ? '✕' : '✓'}</span>
           <span>{toastMessage}</span>
         </div>
       )}

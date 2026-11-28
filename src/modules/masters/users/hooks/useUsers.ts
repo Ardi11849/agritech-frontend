@@ -10,7 +10,7 @@ import {
   deleteUser,
   getRolesForDropdown,
 } from '../services/user.service';
-import { getCookie, extractErrorMessage } from '@/modules/core/utils';
+import { getCookie } from '@/modules/core/utils';
 
 // ID akun Superadmin bawaan seeder yang dilindungi dari penghapusan dan penonaktifan
 export const SUPERADMIN_ID = '00000000-0000-0000-0000-000000000002';
@@ -137,7 +137,7 @@ export const useUsers = () => {
       setUserToDelete(null);
       await loadData();
     } catch (err: unknown) {
-      alert(extractErrorMessage(err, 'Penghapusan ditolak oleh sistem keamanan.'));
+      throw err;
     } finally {
       setIsDeleting(false);
     }

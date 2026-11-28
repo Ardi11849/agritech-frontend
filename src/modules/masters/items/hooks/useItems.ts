@@ -164,7 +164,7 @@ export const useItems = () => {
       await loadItems();
       await categoriesHook.loadCategories();
     } catch (err: unknown) {
-      showToast(`Gagal menghapus: ${extractErrorMessage(err)}`);
+      throw err;
     } finally {
       setIsDeletingItem(false);
     }
@@ -183,7 +183,7 @@ export const useItems = () => {
       await categoriesHook.handleCategoryDelete();
       showToast('Kategori barang berhasil dihapus!');
     } catch (err: unknown) {
-      showToast(`Gagal menghapus: ${extractErrorMessage(err)}`);
+      throw err;
     }
   };
 

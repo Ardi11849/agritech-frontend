@@ -72,7 +72,7 @@ export const SaleDeleteModal: React.FC<SaleDeleteModalProps> = ({
         <div className="p-3 rounded-xl bg-[#080D1A] border border-slate-800 text-xs space-y-1">
           <div className="flex justify-between text-slate-400">
             <span>Pelanggan:</span>
-            <span className="text-slate-200 font-medium">{sale.customer_name || 'Pembeli Langsung'}</span>
+            <span className="text-slate-200 font-medium">{sale.customer_name || 'Pelanggan Umum'}</span>
           </div>
           <div className="flex justify-between text-slate-400">
             <span>Sesi Tanam:</span>

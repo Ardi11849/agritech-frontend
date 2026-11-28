@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import { extractErrorMessage } from '@/modules/core/api/axios';
 import { FaTrash, FaExclamationTriangle } from 'react-icons/fa';
 import { FarmTask } from '../types';
 
@@ -17,7 +18,23 @@ export const TaskDeleteModal = ({
   onConfirm,
   isSubmitting,
 }: TaskDeleteModalProps) => {
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   if (!task) return null;
+
+  const handleClose = () => {
+    setErrorMsg(null);
+    onClose();
+  };
+
+  const handleConfirmClick = async () => {
+    setErrorMsg(null);
+    try {
+      await onConfirm();
+    } catch (err: unknown) {
+      setErrorMsg(extractErrorMessage(err, 'Gagal menghapus tugas'));
+    }
+  };
 
   return (
     <div
@@ -38,6 +55,13 @@ export const TaskDeleteModal = ({
           </div>
         </div>
 
+        {errorMsg && (
+          <div className="mb-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2.5 animate-in fade-in duration-150">
+            <FaExclamationTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="flex-1 leading-relaxed">{errorMsg}</div>
+          </div>
+        )}
+
         <div className="p-3.5 rounded-xl bg-[#0F1626] border border-slate-800 mb-5">
           <div className="flex items-center gap-2 mb-1">
             <span
@@ -54,7 +78,7 @@ export const TaskDeleteModal = ({
         <div className="flex items-center justify-end gap-3">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             disabled={isSubmitting}
             className="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
           >
@@ -62,7 +86,7 @@ export const TaskDeleteModal = ({
           </button>
           <button
             type="button"
-            onClick={onConfirm}
+            onClick={handleConfirmClick}
             disabled={isSubmitting}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-all shadow-lg shadow-rose-900/30 cursor-pointer disabled:opacity-50"
           >

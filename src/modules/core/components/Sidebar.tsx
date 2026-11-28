@@ -51,7 +51,13 @@ export const Sidebar = ({ moduleGroups, isOpen, onClose, user }: SidebarProps) =
     return cur === norm || cur.startsWith(`${norm}/`);
   };
 
-  const activeGroups = moduleGroups.filter((g) => g.is_active);
+  const activeGroups = moduleGroups.filter((g) => {
+    if (!g.is_active) return false;
+    const visibleModules = (g.module || []).filter(
+      (m) => m.is_active && m.path?.toLowerCase() !== '/dashboard'
+    );
+    return visibleModules.length > 0;
+  });
   const isDashboardPinnedActive = pathname === '/dashboard' || pathname === '/dashboard/';
 
   const formatModuleName = (name: string) => {

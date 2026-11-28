@@ -44,9 +44,9 @@ export const SummaryFilterBar: React.FC<SummaryFilterBarProps> = ({
   useEffect(() => {
     const fetchLocations = async () => {
       try {
-        const res = await get<ApiResponse<LocationOption[]>>('/api/v1/masters/locations');
+        const res = await get<ApiResponse<Array<LocationOption & { is_active?: boolean }>>>('/api/v1/masters/locations?is_active=true');
         if (res && res.data) {
-          setLocations(res.data);
+          setLocations(res.data.filter((l) => l.is_active !== false));
         }
       } catch (e) {
         console.warn('Gagal memuat opsi lokasi kebun:', e);

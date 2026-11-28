@@ -18,7 +18,6 @@ import {
   upsertRolePermission,
 } from '../services/role.service';
 import { getModuleGroups } from '@/modules/masters/modulesettings/services/module.service';
-import { extractErrorMessage } from '@/modules/core/utils';
 
 export const useRoleSettings = () => {
   const [roles, setRoles] = useState<RoleItem[]>([]);
@@ -183,7 +182,7 @@ export const useRoleSettings = () => {
       setRoleToDelete(null);
       await refreshData();
     } catch (err: unknown) {
-      alert(extractErrorMessage(err, 'Gagal menghapus role. Pastikan tidak ada user yang menggunakan role ini.'));
+      throw err;
     } finally {
       setIsDeleting(false);
     }

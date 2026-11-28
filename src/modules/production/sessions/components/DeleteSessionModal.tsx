@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Modal } from '@/modules/core/components/ui/Modal';
+import { extractErrorMessage } from '@/modules/core/api/axios';
 import { SessionItem } from '../types';
 import { FaTrash, FaLock, FaExclamationTriangle } from 'react-icons/fa';
 
@@ -20,24 +21,32 @@ export const DeleteSessionModal = ({
   session,
   isLoading = false,
 }: DeleteSessionModalProps) => {
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   if (!session) return null;
 
   const isLocked = session.is_locked || session.status === 'Completed';
 
+  const handleClose = () => {
+    setErrorMsg(null);
+    onClose();
+  };
+
   const handleConfirm = async () => {
     if (isLocked) return;
+    setErrorMsg(null);
     try {
       await onConfirm();
-      onClose();
-    } catch (err) {
-      console.error(err);
+      handleClose();
+    } catch (err: unknown) {
+      setErrorMsg(extractErrorMessage(err, 'Gagal menghapus sesi tanam'));
     }
   };
 
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={handleClose}
       title={isLocked ? 'Sesi Terkunci Tidak Dapat Dihapus' : 'Konfirmasi Hapus Sesi Tanam'}
       size="sm"
     >
@@ -66,6 +75,13 @@ export const DeleteSessionModal = ({
             )}
           </p>
         </div>
+
+        {errorMsg && (
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2.5 animate-in fade-in duration-150">
+            <FaExclamationTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="flex-1 leading-relaxed">{errorMsg}</div>
+          </div>
+        )}
 
         {!isLocked && (
           <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5 text-xs">

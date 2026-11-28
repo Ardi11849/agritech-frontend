@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Modal } from '@/modules/core/components/ui/Modal';
+import { extractErrorMessage } from '@/modules/core/api/axios';
 import { ItemCategoryItem } from '../types';
 import { FaTrash, FaLock, FaExclamationTriangle } from 'react-icons/fa';
 
@@ -20,14 +21,30 @@ export const DeleteCategoryModal = ({
   category,
   isLoading = false,
 }: DeleteCategoryModalProps) => {
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   if (!category) return null;
 
   const hasItems = (category.item_count ?? 0) > 0;
 
+  const handleClose = () => {
+    setErrorMsg(null);
+    onClose();
+  };
+
+  const handleConfirmClick = async () => {
+    setErrorMsg(null);
+    try {
+      await onConfirm();
+    } catch (err: unknown) {
+      setErrorMsg(extractErrorMessage(err, 'Operasi ditolak oleh sistem.'));
+    }
+  };
+
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={handleClose}
       title={hasItems ? 'Kategori Tidak Dapat Dihapus' : 'Konfirmasi Hapus Kategori'}
       size="sm"
     >
@@ -63,6 +80,13 @@ export const DeleteCategoryModal = ({
           </p>
         </div>
 
+        {errorMsg && (
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2.5 animate-in fade-in duration-150">
+            <FaExclamationTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="flex-1 leading-relaxed">{errorMsg}</div>
+          </div>
+        )}
+
         {hasItems && (
           <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-2.5 text-xs text-amber-300">
             <FaExclamationTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
@@ -84,7 +108,7 @@ export const DeleteCategoryModal = ({
           {!hasItems && (
             <button
               type="button"
-              onClick={onConfirm}
+              onClick={handleConfirmClick}
               disabled={isLoading}
               className="px-4 py-2 text-xs font-medium rounded-lg text-white bg-rose-600 hover:bg-rose-500 focus:ring-2 focus:ring-rose-500/50 transition-colors disabled:opacity-50 flex items-center gap-2 cursor-pointer"
             >

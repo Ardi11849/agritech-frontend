@@ -15,7 +15,6 @@ import {
   deleteInstallation,
 } from '../services/installation.service';
 import { getLocations } from '@/modules/masters/locations/services/location.service';
-import { extractErrorMessage } from '@/modules/core/utils';
 
 export const useInstallations = () => {
   const searchParams = useSearchParams();
@@ -176,7 +175,7 @@ export const useInstallations = () => {
       setInstallationToDelete(null);
       await loadData();
     } catch (err: unknown) {
-      alert(extractErrorMessage(err, 'Gagal menghapus unit instalasi.'));
+      throw err;
     } finally {
       setIsDeleting(false);
     }

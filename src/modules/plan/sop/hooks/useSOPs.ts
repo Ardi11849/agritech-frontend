@@ -125,8 +125,7 @@ export function useSOPs() {
       setDeletingSop(null);
       await fetchSops();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Gagal menghapus SOP';
-      alert(msg);
+      throw err;
     } finally {
       setIsSubmitting(false);
     }

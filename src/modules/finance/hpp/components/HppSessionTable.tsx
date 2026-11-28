@@ -31,6 +31,9 @@ export const HppSessionTable: React.FC<HppSessionTableProps> = ({ items, isLoadi
           <span className="text-[11px] text-slate-500 font-mono">
             {item.duration_days} hari ({item.start_date} s/d {item.harvest_date || item.end_date})
           </span>
+          <span className="text-[10px] text-slate-500 italic block">
+            Hari kalender aktif (inklusif)
+          </span>
         </div>
       ),
     },

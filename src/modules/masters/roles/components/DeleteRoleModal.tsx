@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Modal } from '@/modules/core/components/ui/Modal';
+import { extractErrorMessage } from '@/modules/core/api/axios';
 import { FaExclamationTriangle } from 'react-icons/fa';
 import { RoleItem } from '../types';
 
@@ -20,19 +21,35 @@ export const DeleteRoleModal = ({
   role,
   isLoading = false,
 }: DeleteRoleModalProps) => {
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   if (!role) return null;
+
+  const handleClose = () => {
+    setErrorMsg(null);
+    onClose();
+  };
+
+  const handleConfirmClick = async () => {
+    setErrorMsg(null);
+    try {
+      await onConfirm();
+    } catch (err: unknown) {
+      setErrorMsg(extractErrorMessage(err, 'Operasi ditolak oleh sistem.'));
+    }
+  };
 
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={handleClose}
       title="Konfirmasi Hapus Role"
       size="sm"
       footer={
         <div className="flex items-center justify-end gap-3 w-full">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             disabled={isLoading}
             className="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-50 cursor-pointer"
           >
@@ -40,7 +57,7 @@ export const DeleteRoleModal = ({
           </button>
           <button
             type="button"
-            onClick={onConfirm}
+            onClick={handleConfirmClick}
             disabled={isLoading}
             className="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 shadow-lg shadow-rose-600/20 transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center gap-2"
           >
@@ -66,6 +83,13 @@ export const DeleteRoleModal = ({
             </p>
           </div>
         </div>
+
+        {errorMsg && (
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2.5 animate-in fade-in duration-150">
+            <FaExclamationTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="flex-1 leading-relaxed">{errorMsg}</div>
+          </div>
+        )}
 
         <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-2">
           <div className="text-xs text-slate-400">Role yang akan dihapus:</div>

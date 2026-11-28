@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { triggerGlobalToast } from '@/modules/core/context/ToastContext';
 import {
   FarmTask,
   TaskKpi,
@@ -178,7 +179,7 @@ export function useTasks() {
       setTasks((prev) =>
         prev.map((t) => (t.id === task.id ? { ...t, status: task.status } : t))
       );
-      alert('Gagal memindahkan status tugas di server.');
+      triggerGlobalToast({ type: 'error', message: 'Gagal memindahkan status tugas di server.' });
     }
   };
 
@@ -224,8 +225,7 @@ export function useTasks() {
       setDeletingTask(null);
       await fetchTasks();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Gagal menghapus tugas';
-      alert(msg);
+      throw err;
     } finally {
       setIsSubmitting(false);
     }

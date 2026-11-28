@@ -165,10 +165,14 @@ export function useSessions() {
 
   const handleDeleteSession = async () => {
     if (!selectedSession) return;
-    await deleteSession(selectedSession.id);
-    setIsDeleteModalOpen(false);
-    setSelectedSession(null);
-    await fetchSessions();
+    try {
+      await deleteSession(selectedSession.id);
+      setIsDeleteModalOpen(false);
+      setSelectedSession(null);
+      await fetchSessions();
+    } catch (err: unknown) {
+      throw err;
+    }
   };
 
   return {

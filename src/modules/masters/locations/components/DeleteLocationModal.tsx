@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Modal } from '@/modules/core/components/ui/Modal';
+import { extractErrorMessage } from '@/modules/core/api/axios';
 import { FaExclamationTriangle, FaLock } from 'react-icons/fa';
 import { LocationItem } from '../types';
 
@@ -20,14 +21,30 @@ export const DeleteLocationModal = ({
   location,
   isLoading = false,
 }: DeleteLocationModalProps) => {
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   if (!location) return null;
 
   const hasInstallations = Number(location.installation_count || 0) > 0;
 
+  const handleClose = () => {
+    setErrorMsg(null);
+    onClose();
+  };
+
+  const handleConfirmClick = async () => {
+    setErrorMsg(null);
+    try {
+      await onConfirm();
+    } catch (err: unknown) {
+      setErrorMsg(extractErrorMessage(err, 'Operasi ditolak oleh sistem.'));
+    }
+  };
+
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={handleClose}
       title={hasInstallations ? 'Lokasi Tidak Dapat Dihapus' : 'Hapus Lokasi Kebun'}
       size="sm"
     >
@@ -64,6 +81,14 @@ export const DeleteLocationModal = ({
                 <strong className="text-white">{location.name}</strong>?
               </p>
             </div>
+
+            {errorMsg && (
+              <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2.5 animate-in fade-in duration-150">
+                <FaExclamationTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <div className="flex-1 leading-relaxed">{errorMsg}</div>
+              </div>
+            )}
+
             <p className="text-xs text-slate-400">
               Tindakan ini permanen dan akan menghapus data lokasi kebun dari sistem.
             </p>
@@ -78,7 +103,7 @@ export const DeleteLocationModal = ({
               </button>
               <button
                 type="button"
-                onClick={onConfirm}
+                onClick={handleConfirmClick}
                 disabled={isLoading}
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 shadow-md shadow-rose-600/20 transition-all cursor-pointer disabled:opacity-50"
               >

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ReactNode, useState } from 'react';
+import React, { ReactNode, useState, useEffect } from 'react';
 import { Sidebar } from '../components/Sidebar';
 import { DashboardHeader } from '../components/DashboardHeader';
 import { ModuleGroup } from '@/modules/auth/types/role';
@@ -16,6 +16,10 @@ interface DashboardLayoutProps {
 
 export const DashboardLayout = ({ children, moduleGroups, user }: DashboardLayoutProps) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    document.title = 'AgriTech — Smart Aeroponic ERP';
+  }, []);
 
   return (
     <div className="min-h-screen flex text-slate-100 font-sans" style={{ backgroundColor: '#0B1121' }}>

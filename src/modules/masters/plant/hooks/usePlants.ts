@@ -8,7 +8,6 @@ import {
   updatePlant,
   deletePlant,
 } from '../services/plant.service';
-import { extractErrorMessage } from '@/modules/core/utils';
 
 export const usePlants = () => {
   const [plants, setPlants] = useState<PlantItem[]>([]);
@@ -152,7 +151,7 @@ export const usePlants = () => {
       setPlantToDelete(null);
       await loadData();
     } catch (err: unknown) {
-      alert(extractErrorMessage(err, 'Gagal menghapus profil tanaman.'));
+      throw err;
     } finally {
       setIsDeleting(false);
     }

@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { LuDownload } from 'react-icons/lu';
+import { triggerGlobalToast } from '@/modules/core/context/ToastContext';
 import { CashflowLedgerEntry, CashflowSummaryKpi } from '../../types';
 
 interface ExportCsvButtonProps {
@@ -20,7 +21,10 @@ export const ExportCsvButton: React.FC<ExportCsvButtonProps> = ({
 }) => {
   const handleExportCsv = () => {
     if (!entries.length) {
-      alert('Tidak ada data transaksi untuk diekspor.');
+      triggerGlobalToast({
+        type: 'warning',
+        message: 'Tidak ada data transaksi untuk diekspor.',
+      });
       return;
     }
 

@@ -237,6 +237,37 @@ export const DICTIONARY = {
   save: { id: 'Simpan', en: 'Save' },
   cancel: { id: 'Batal', en: 'Cancel' },
   close: { id: 'Tutup', en: 'Close' },
+
+  // --- Executive Dashboard 5-Pilar ---
+  dashboard_title: { id: 'Executive Command Center', en: 'Executive Command Center' },
+  dashboard_subtitle: { id: 'Ringkasan performa finansial, operasional 5-pilar, telemetri, dan tata kelola tugas', en: 'Summary of financial performance, 5-pillar operations, telemetry, and task governance' },
+  cash_balance: { id: 'Saldo Kas Bersih', en: 'Net Cash Balance' },
+  total_realized_revenue: { id: 'Omzet Terealisasi', en: 'Realized Revenue' },
+  total_receivables: { id: 'Piutang Penjualan', en: 'Sales Receivables' },
+  warehouse_valuation: { id: 'Valuasi Aset Gudang', en: 'Warehouse Asset Valuation' },
+  active_sessions: { id: 'Sesi Tanam Aktif', en: 'Active Planting Sessions' },
+  total_population: { id: 'Populasi Bibit Tanaman', en: 'Total Plant Population' },
+  active_locations: { id: 'Unit Lahan Aktif', en: 'Active Farm Units' },
+  system_health: { id: 'Kesehatan Sistem AI', en: 'AI System Health' },
+  business_growth_analysis: { id: 'Tren Pertumbuhan Bisnis (6 Bulan)', en: 'Business Growth Trend (6 Months)' },
+  sales_inflow: { id: 'Penjualan Bersih (Inflow)', en: 'Net Sales (Inflow)' },
+  procurement_outflow: { id: 'Biaya Pengadaan (Outflow)', en: 'Procurement Costs (Outflow)' },
+  operational_alerts: { id: 'Peringatan Operasional Kebun', en: 'Farm Operational Alerts' },
+  unreported_sessions_today: { id: 'Sesi Belum Lapor Hari Ini', en: 'Unreported Sessions Today' },
+  critical_stock_warning: { id: 'Peringatan Stok Kritis', en: 'Critical Stock Alert' },
+  allocation_expiry_warning: { id: 'Masa Alokasi Segera Habis', en: 'Expiring Cost Allocations' },
+  all_operations_healthy: { id: 'Seluruh Operasional Kebun Berjalan Prima', en: 'All Farm Operations Running Smoothly' },
+  session_efficiency: { id: 'Efisiensi Pertumbuhan Sesi', en: 'Session Growth Efficiency' },
+  days_remaining_harvest: { id: 'Sisa Hari Menuju Panen', en: 'Days Left to Harvest' },
+  ready_to_harvest: { id: 'Siap Panen', en: 'Ready to Harvest' },
+  farm_health_realtime: { id: 'Kesehatan Telemetri & AI', en: 'Telemetry Health & AI' },
+  target_ideal_ph: { id: 'Rentang Target Ideal pH', en: 'Target Ideal pH Range' },
+  target_ideal_ppm: { id: 'Rentang Target Ideal PPM', en: 'Target Ideal PPM Range' },
+  quick_task_title: { id: 'Tugas Lapangan Prioritas', en: 'Priority Farm Tasks' },
+  quick_add_task: { id: 'Tambah Tugas Cepat', en: 'Quick Add Task' },
+  mark_task_complete: { id: 'Tandai Selesai', en: 'Mark Complete' },
+  input_sensor_now: { id: 'Input Sensor Sekarang', en: 'Log Sensor Now' },
+  restock_now: { id: 'Pesan Restock', en: 'Order Restock' },
 } as const;
 
 export type DictionaryKey = keyof typeof DICTIONARY;
@@ -247,9 +278,9 @@ export type DictionaryKey = keyof typeof DICTIONARY;
  */
 export const MODULE_SYNONYMS: Record<string, ModuleBilingualMeta> = {
   '/dashboard': {
-    id: 'Dashboard',
-    en: 'Dashboard',
-    keywords: ['dashboard', 'ringkasan', 'overview', 'beranda', 'home', 'kpi', 'metrik'],
+    id: 'Executive Dashboard',
+    en: 'Executive Dashboard',
+    keywords: ['dashboard', 'beranda', 'command', 'center', 'ringkasan', 'kpi', 'omzet', 'kas', 'grafik', 'peringatan', 'alert', 'tugas', 'hst'],
   },
   '/production/sessions': {
     id: 'Sesi Tanam',

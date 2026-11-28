@@ -24,11 +24,14 @@ export interface DropdownSession {
   location_id?: string;
   status?: string;
   is_locked?: boolean;
+  actual_yield_kg?: number | null;
+  target_yield_kg?: number;
 }
 
 export interface DropdownLocation {
   id: string;
   name: string;
+  is_active?: boolean;
 }
 
 const INITIAL_KPI: SaleKpi = {
@@ -118,7 +121,7 @@ export const useSales = () => {
     Promise.allSettled([
       get<{ data: DropdownCustomer[] }>('/api/v1/masters/customers'),
       get<{ data: { items?: DropdownSession[] } | DropdownSession[] }>('/api/v1/production/sessions'),
-      get<{ data: DropdownLocation[] }>('/api/v1/masters/locations'),
+      get<{ data: DropdownLocation[] }>('/api/v1/masters/locations?is_active=true'),
     ]).then(([custRes, sessRes, locRes]) => {
       if (!isMounted) return;
 
@@ -133,7 +136,7 @@ export const useSales = () => {
       }
       if (locRes.status === 'fulfilled') {
         const val = locRes.value.data;
-        setLocations(Array.isArray(val) ? val : []);
+        setLocations(Array.isArray(val) ? val.filter((l) => l.is_active !== false) : []);
       }
     });
 

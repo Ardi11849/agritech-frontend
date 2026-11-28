@@ -8,7 +8,6 @@ import {
   updateLocation,
   deleteLocation,
 } from '../services/location.service';
-import { extractErrorMessage } from '@/modules/core/utils';
 
 export const useLocations = () => {
   const [locations, setLocations] = useState<LocationItem[]>([]);
@@ -142,7 +141,7 @@ export const useLocations = () => {
       setLocationToDelete(null);
       await loadData();
     } catch (err: unknown) {
-      alert(extractErrorMessage(err, 'Gagal menghapus lokasi kebun.'));
+      throw err;
     } finally {
       setIsDeleting(false);
     }

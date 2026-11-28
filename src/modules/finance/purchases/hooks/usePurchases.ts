@@ -12,6 +12,7 @@ import {
 export interface DropdownLocation {
   id: string;
   name: string;
+  is_active?: boolean;
 }
 
 export interface DropdownSupplier {
@@ -120,7 +121,7 @@ export const usePurchases = () => {
     let isMounted = true;
 
     Promise.allSettled([
-      get<{ data: DropdownLocation[] }>('/api/v1/masters/locations'),
+      get<{ data: DropdownLocation[] }>('/api/v1/masters/locations?is_active=true'),
       get<{ data: DropdownSupplier[] }>('/api/v1/masters/suppliers'),
       get<{ data: DropdownItem[] }>('/api/v1/masters/items'),
       get<{ data: { items?: DropdownSession[] } | DropdownSession[] }>('/api/v1/production/sessions'),
@@ -129,7 +130,7 @@ export const usePurchases = () => {
 
       if (locRes.status === 'fulfilled') {
         const val = locRes.value.data;
-        setLocations(Array.isArray(val) ? val : []);
+        setLocations(Array.isArray(val) ? val.filter((l) => l.is_active !== false) : []);
       }
       if (supRes.status === 'fulfilled') {
         const val = supRes.value.data;

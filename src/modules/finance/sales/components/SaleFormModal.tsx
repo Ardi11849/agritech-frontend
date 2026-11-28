@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaTimes, FaSave, FaFileInvoiceDollar } from 'react-icons/fa';
+import { FaTimes, FaSave, FaFileInvoiceDollar, FaExclamationTriangle } from 'react-icons/fa';
 import {
   DropdownCustomer,
   DropdownSession,
@@ -114,6 +114,19 @@ const SaleFormContent: React.FC<SaleFormContentProps> = ({
 
   const isOrderEstimating = status === 'Order' && numQty === 0;
   const calculationQty = isOrderEstimating ? numReqQty : numQty;
+
+  const selectedSession = sessions.find((s) => s.id === sessionId);
+  const isPartialHarvestWarning =
+    status === 'Realized' &&
+    selectedSession &&
+    (selectedSession.status === 'Active' || !selectedSession.status) &&
+    (selectedSession.actual_yield_kg ?? 0) === 0;
+
+  const isExcessQuantityWarning =
+    status === 'Realized' &&
+    selectedSession &&
+    (selectedSession.actual_yield_kg ?? 0) > 0 &&
+    numQty > (selectedSession.actual_yield_kg ?? 0);
 
   const grossRevenue = calculationQty * numPrice;
   const totalRevenue = Math.max(0, grossRevenue - numDiscount);
@@ -343,6 +356,27 @@ const SaleFormContent: React.FC<SaleFormContentProps> = ({
             <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
               2. Kuantitas & Harga Jual Panen
             </h4>
+
+            {isPartialHarvestWarning && (
+              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2.5">
+                <FaExclamationTriangle className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-400" />
+                <div className="leading-relaxed">
+                  <strong className="font-semibold block mb-0.5">Peringatan Siklus Panen (Partial Harvest):</strong>
+                  Sesi tanam <strong>&quot;{selectedSession?.session_name}&quot;</strong> masih berstatus <strong>Aktif</strong> dan belum memiliki catatan panen akhir (0 Kg). Penjualan Realized ini akan dicatat sebagai panen parsial (early/partial harvest).
+                </div>
+              </div>
+            )}
+
+            {isExcessQuantityWarning && (
+              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2.5">
+                <FaExclamationTriangle className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-400" />
+                <div className="leading-relaxed">
+                  <strong className="font-semibold block mb-0.5">Perhatian Kuantitas Panen:</strong>
+                  Volume penjualan yang dikirim ({numQty} Kg) melebihi total hasil panen akhir yang tercatat pada sesi ini ({selectedSession?.actual_yield_kg} Kg).
+                </div>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
               <div>
                 <label htmlFor="sale-requested-qty" className="block text-[11px] font-medium text-slate-400 mb-1">

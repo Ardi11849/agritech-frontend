@@ -66,10 +66,10 @@ export function useHppList() {
 
   useEffect(() => {
     let isMounted = true;
-    get<ApiResponse<Array<{ id: string; name: string }>>>('/api/v1/masters/locations')
+    get<ApiResponse<Array<{ id: string; name: string; is_active?: boolean }>>>('/api/v1/masters/locations?is_active=true')
       .then((res) => {
         if (isMounted && res.data) {
-          setLocations(res.data);
+          setLocations(res.data.filter((l) => l.is_active !== false));
         }
       })
       .catch(() => {

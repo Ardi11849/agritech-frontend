@@ -1,4 +1,5 @@
 import React from 'react';
+import { extractErrorMessage } from '@/modules/core/api/axios';
 import { FiAlertTriangle, FiTrash2, FiX } from 'react-icons/fi';
 import { DailyReadingItem } from '../types';
 
@@ -30,7 +31,7 @@ export function DeleteReadingModal({
       await onConfirm();
       onClose();
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Gagal menghapus catatan data harian');
+      setError(extractErrorMessage(err, 'Gagal menghapus catatan data harian'));
     } finally {
       setIsDeleting(false);
     }
@@ -82,8 +83,9 @@ export function DeleteReadingModal({
               </div>
 
               {error && (
-                <div className="text-xs text-rose-400 bg-rose-500/10 p-2.5 rounded border border-rose-500/20">
-                  {error}
+                <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2.5 animate-in fade-in duration-150">
+                  <FiAlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <div className="flex-1 leading-relaxed">{error}</div>
                 </div>
               )}
             </>

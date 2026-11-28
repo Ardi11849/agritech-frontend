@@ -18,7 +18,6 @@ import {
   updateModule,
   deleteModule,
 } from '../services/module.service';
-import { extractErrorMessage } from '@/modules/core/utils';
 
 export interface FlattenedModuleItem extends SystemModuleItem {
   level: number;
@@ -199,7 +198,7 @@ export const useModuleSettings = () => {
       setGroupToDelete(null);
       await loadData();
     } catch (err: unknown) {
-      alert(extractErrorMessage(err, 'Gagal menghapus grup navigasi.'));
+      throw err;
     } finally {
       setIsDeleting(false);
     }
@@ -248,7 +247,7 @@ export const useModuleSettings = () => {
       setModuleToDelete(null);
       await loadData();
     } catch (err: unknown) {
-      alert(extractErrorMessage(err, 'Gagal menghapus modul sistem.'));
+      throw err;
     } finally {
       setIsDeleting(false);
     }

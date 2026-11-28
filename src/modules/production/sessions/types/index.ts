@@ -75,6 +75,7 @@ export interface SessionItem extends Record<string, unknown> {
   growth_info: GrowthInfo;
   has_reported_today: boolean;
   latest_reading: LatestReadingSummary | null;
+  active_targets?: ActiveMetricTargets;
   notes: string;
   created_at: string;
   created_by: string;

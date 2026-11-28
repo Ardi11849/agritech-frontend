@@ -31,6 +31,14 @@ export const TaxDashboardView: React.FC = () => {
     refreshDashboard,
   } = useTaxDashboard();
 
+  const handleDeleteReportSafe = async (reportId: string) => {
+    try {
+      await handleDeleteReport(reportId);
+    } catch {
+      // Error is caught and surfaced via global toast and hook error state
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -107,7 +115,7 @@ export const TaxDashboardView: React.FC = () => {
         <TaxHistoryTable
           reports={dashboardData.tax_history}
           isLoading={isLoading}
-          onDeleteReport={handleDeleteReport}
+          onDeleteReport={handleDeleteReportSafe}
           isSubmitting={isSubmitting}
         />
       )}

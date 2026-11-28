@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import { extractErrorMessage } from '@/modules/core/api/axios';
 import { FaExclamationTriangle, FaTimes } from 'react-icons/fa';
 import { SopItem } from '../types';
 
@@ -19,7 +20,23 @@ export const SOPDeleteModal = ({
   onConfirm,
   isSubmitting = false,
 }: SOPDeleteModalProps) => {
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   if (!isOpen || !sop) return null;
+
+  const handleClose = () => {
+    setErrorMsg(null);
+    onClose();
+  };
+
+  const handleConfirmClick = async () => {
+    setErrorMsg(null);
+    try {
+      await onConfirm();
+    } catch (err: unknown) {
+      setErrorMsg(extractErrorMessage(err, 'Gagal menghapus SOP'));
+    }
+  };
 
   return (
     <div
@@ -34,7 +51,7 @@ export const SOPDeleteModal = ({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
             aria-label="Tutup"
           >
@@ -56,6 +73,13 @@ export const SOPDeleteModal = ({
           dihapus permanen dari sistem.
         </p>
 
+        {errorMsg && (
+          <div className="mb-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2.5 animate-in fade-in duration-150">
+            <FaExclamationTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="flex-1 leading-relaxed">{errorMsg}</div>
+          </div>
+        )}
+
         <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
           <button
             type="button"
@@ -67,7 +91,7 @@ export const SOPDeleteModal = ({
           </button>
           <button
             type="button"
-            onClick={onConfirm}
+            onClick={handleConfirmClick}
             disabled={isSubmitting}
             className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-all cursor-pointer shadow-sm shadow-rose-600/30 disabled:opacity-60"
           >

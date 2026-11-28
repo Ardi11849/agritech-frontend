@@ -153,7 +153,7 @@ export const useCustomers = () => {
       setCustomerToDelete(null);
       await loadData();
     } catch (err: unknown) {
-      showToast(`Gagal menghapus: ${extractErrorMessage(err)}`);
+      throw err;
     } finally {
       setIsDeleting(false);
     }

@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
-import { FaLock, FaTimes } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { FaLock, FaTimes, FaExclamationTriangle } from 'react-icons/fa';
 import { HppSessionItem } from '../types';
+import { extractErrorMessage } from '@/modules/core/utils/error';
 
 interface RHPPSnapshotModalProps {
   isOpen: boolean;
@@ -19,7 +20,29 @@ export const RHPPSnapshotModal: React.FC<RHPPSnapshotModalProps> = ({
   onConfirm,
   isSubmitting,
 }) => {
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isLocalSubmitting, setIsLocalSubmitting] = useState(false);
+
   if (!isOpen) return null;
+
+  const handleClose = () => {
+    setErrorMsg(null);
+    onClose();
+  };
+
+  const handleConfirmClick = async () => {
+    setErrorMsg(null);
+    setIsLocalSubmitting(true);
+    try {
+      await onConfirm();
+    } catch (err: unknown) {
+      setErrorMsg(extractErrorMessage(err, 'Gagal mengunci snapshot finansial sesi.'));
+    } finally {
+      setIsLocalSubmitting(false);
+    }
+  };
+
+  const isBusy = isSubmitting || isLocalSubmitting;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
@@ -37,7 +60,7 @@ export const RHPPSnapshotModal: React.FC<RHPPSnapshotModalProps> = ({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="p-1.5 text-slate-400 hover:text-white rounded-lg cursor-pointer"
           >
             <FaTimes className="w-4 h-4" />
@@ -46,6 +69,13 @@ export const RHPPSnapshotModal: React.FC<RHPPSnapshotModalProps> = ({
 
         {/* Content */}
         <div className="p-5 space-y-4 text-xs text-slate-300">
+          {errorMsg && (
+            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2.5 animate-in fade-in duration-150">
+              <FaExclamationTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+              <div className="flex-1 leading-relaxed">{errorMsg}</div>
+            </div>
+          )}
+
           <p>
             Apakah Anda yakin ingin mengunci snapshot finansial untuk sesi{' '}
             <strong className="text-white">{summary.session_name}</strong>?
@@ -86,20 +116,20 @@ export const RHPPSnapshotModal: React.FC<RHPPSnapshotModalProps> = ({
         <div className="p-4 border-t border-slate-800 flex justify-end gap-3 bg-[#111827]">
           <button
             type="button"
-            onClick={onClose}
-            disabled={isSubmitting}
+            onClick={handleClose}
+            disabled={isBusy}
             className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white cursor-pointer"
           >
             Batal
           </button>
           <button
             type="button"
-            onClick={onConfirm}
-            disabled={isSubmitting}
+            onClick={handleConfirmClick}
+            disabled={isBusy}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md shadow-emerald-900/30 cursor-pointer disabled:opacity-50"
           >
             <FaLock className="w-3.5 h-3.5" />
-            <span>{isSubmitting ? 'Mengunci...' : 'Kunci Snapshot'}</span>
+            <span>{isBusy ? 'Mengunci...' : 'Kunci Snapshot'}</span>
           </button>
         </div>
       </div>

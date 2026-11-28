@@ -59,7 +59,7 @@ export const RHPPSalesBreakdown: React.FC<RHPPSalesBreakdownProps> = ({ sales })
                     {sale.sale_number}
                   </td>
                   <td className="py-2.5 px-3 font-sans text-slate-100">
-                    {sale.customer_name?.trim() ? sale.customer_name : <span className="text-slate-500 font-mono">-</span>}
+                    {sale.customer_name?.trim() ? sale.customer_name : 'Pelanggan Umum'}
                   </td>
                   <td translate="no" className="notranslate py-2.5 px-3 text-right text-slate-300">
                     {sale.quantity} {sale.unit}
