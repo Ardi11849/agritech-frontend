@@ -59,6 +59,7 @@ export const Sidebar = ({ moduleGroups, isOpen, onClose, user }: SidebarProps) =
     return visibleModules.length > 0;
   });
   const isDashboardPinnedActive = pathname === '/dashboard' || pathname === '/dashboard/';
+  const isProfileActive = pathname === '/profile' || pathname === '/profile/';
 
   const formatModuleName = (name: string) => {
     if (!name) return '';
@@ -94,9 +95,18 @@ export const Sidebar = ({ moduleGroups, isOpen, onClose, user }: SidebarProps) =
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-4 pb-6 scrollbar-hide space-y-5">
-        {/* User Profile Card */}
-        <div className="p-3.5 rounded-xl flex items-center space-x-3 border border-slate-800/80 bg-[#1e293b]/70">
-          <div className="w-9 h-9 rounded-full flex items-center justify-center text-emerald-300 font-bold bg-[#064e3b] border border-emerald-500/30">
+        {/* User Profile Card (Clickable Link to /profile) */}
+        <Link
+          href="/profile"
+          title={t('manage_profile')}
+          onClick={() => { if (window.innerWidth < 1024) onClose(); }}
+          className={`p-3.5 rounded-xl flex items-center space-x-3 border transition-all cursor-pointer group ${
+            isProfileActive
+              ? 'border-emerald-500/50 bg-emerald-500/10 ring-1 ring-emerald-500/20'
+              : 'border-slate-800/80 bg-[#1e293b]/70 hover:border-emerald-500/40 hover:bg-[#1e293b]'
+          }`}
+        >
+          <div className="w-9 h-9 rounded-full flex items-center justify-center text-emerald-300 font-bold bg-[#064e3b] border border-emerald-500/30 flex-shrink-0">
             <FaIcons.FaUserAlt className="w-3.5 h-3.5" />
           </div>
           <div className="flex-1 overflow-hidden">
@@ -114,7 +124,14 @@ export const Sidebar = ({ moduleGroups, isOpen, onClose, user }: SidebarProps) =
               {user?.roleName || "OPERATOR"}
             </NoTranslate>
           </div>
-        </div>
+          <FaIcons.FaChevronRight
+            className={`w-3 h-3 flex-shrink-0 transition-all ${
+              isProfileActive
+                ? 'text-emerald-400 translate-x-0.5'
+                : 'text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-0.5'
+            }`}
+          />
+        </Link>
 
         {/* Pinned Dashboard Menu (PRD AC-2) */}
         <div>

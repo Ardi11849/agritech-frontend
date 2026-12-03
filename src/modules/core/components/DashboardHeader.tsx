@@ -84,11 +84,13 @@ export const DashboardHeader = ({
       let formattedLabel =
         seg.charAt(0).toUpperCase() + seg.slice(1).replace(/-/g, ' ');
 
-      // Format akronim & identifier khusus (HPP, SOP, dsb.)
+      // Format akronim & identifier khusus (HPP, SOP, Profile, dsb.)
       if (seg.toLowerCase() === 'hpp') {
         formattedLabel = 'HPP';
       } else if (seg.toLowerCase() === 'sop') {
         formattedLabel = 'SOP';
+      } else if (seg.toLowerCase() === 'profile') {
+        formattedLabel = t('my_profile');
       } else if (seg.startsWith('ses_') || (seg.length > 20 && !seg.includes('-'))) {
         formattedLabel = 'Detail Sesi';
       }
@@ -209,10 +211,21 @@ export const DashboardHeader = ({
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-[#0B1121]" />
           </button>
 
-          {/* Mini Profile Indicator */}
-          <NoTranslate className="w-8 h-8 rounded-full bg-[#064e3b] border border-emerald-500/30 flex items-center justify-center text-emerald-300 font-bold text-xs shadow-xs">
-            {user?.username ? user.username.charAt(0).toUpperCase() : 'A'}
-          </NoTranslate>
+          {/* Mini Profile Indicator (Clickable Link to /profile) */}
+          <Link
+            href="/profile"
+            title={t('profile_security_title')}
+            aria-label={t('profile_security_title')}
+            className={`w-8 h-8 rounded-full bg-[#064e3b] border flex items-center justify-center text-emerald-300 font-bold text-xs shadow-xs transition-all cursor-pointer ${
+              pathname === '/profile' || pathname === '/profile/'
+                ? 'ring-2 ring-emerald-400 border-emerald-400'
+                : 'border-emerald-500/30 hover:ring-2 hover:ring-emerald-400/50 hover:border-emerald-400'
+            }`}
+          >
+            <NoTranslate>
+              {user?.username ? user.username.charAt(0).toUpperCase() : 'A'}
+            </NoTranslate>
+          </Link>
         </div>
       </header>
 

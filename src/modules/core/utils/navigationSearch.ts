@@ -54,6 +54,26 @@ export const flattenModuleGroups = (groups: ModuleGroup[] = []): FlatNavigationI
   });
   registeredPaths.add('/dashboard');
 
+  // 1b. Tambahkan item pinned Profil & Keamanan Akun (Self-Service Exempt Route untuk semua role)
+  const profileMeta = MODULE_SYNONYMS['/profile'];
+  result.push({
+    id: 'nav_profile',
+    name: 'Profil & Keamanan Akun',
+    nameId: profileMeta?.id || 'Profil & Keamanan Akun',
+    nameEn: profileMeta?.en || 'Profile & Account Security',
+    keywords: profileMeta?.keywords || ['profil', 'profile', 'akun', 'password', 'keamanan'],
+    path: '/profile',
+    icon: 'FaUserCog',
+    groupId: 'core',
+    groupName: 'Akun Saya',
+    parentId: null,
+    parentName: null,
+    breadcrumb: 'Akun Saya',
+    fullBreadcrumb: 'Akun Saya › Profil & Keamanan Akun',
+    level: 1,
+  });
+  registeredPaths.add('/profile');
+
   // 2. Iterasi setiap grup navigasi aktif
   groups.forEach((group) => {
     if (!group.is_active || !group.module) return;

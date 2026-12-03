@@ -293,6 +293,39 @@ export const DICTIONARY = {
   mark_task_complete: { id: 'Tandai Selesai', en: 'Mark Complete' },
   input_sensor_now: { id: 'Input Sensor Sekarang', en: 'Log Sensor Now' },
   restock_now: { id: 'Pesan Restock', en: 'Order Restock' },
+
+  // --- Halaman Profil & Keamanan Akun (/profile) ---
+  my_profile: { id: 'Profil Saya', en: 'My Profile' },
+  profile_security_title: { id: 'Profil & Keamanan Akun', en: 'Profile & Account Security' },
+  profile_security_subtitle: {
+    id: 'Kelola informasi identitas pribadi dan keamanan kata sandi akun Anda secara mandiri',
+    en: 'Manage your personal identity information and account password security',
+  },
+  personal_information: { id: 'Informasi Pribadi', en: 'Personal Information' },
+  personal_information_desc: {
+    id: 'Perbarui nama tampilan dan alamat email aktif akun Anda',
+    en: 'Update your display name and active email address',
+  },
+  full_name: { id: 'Nama Lengkap', en: 'Full Name' },
+  email_address: { id: 'Alamat Email', en: 'Email Address' },
+  readonly_admin_hint: {
+    id: 'Hubungi Administrator untuk mengubah username atau peran akses.',
+    en: 'Contact Administrator to change your username or access role.',
+  },
+  save_profile: { id: 'Simpan Perubahan Profil', en: 'Save Profile Changes' },
+  account_security: { id: 'Keamanan & Ganti Password', en: 'Security & Change Password' },
+  change_password: { id: 'Ganti Password', en: 'Change Password' },
+  current_password: { id: 'Password Saat Ini', en: 'Current Password' },
+  new_password: { id: 'Password Baru', en: 'New Password' },
+  confirm_new_password: { id: 'Konfirmasi Password Baru', en: 'Confirm New Password' },
+  update_password: { id: 'Perbarui Password', en: 'Update Password' },
+  password_strength: { id: 'Kekuatan Password', en: 'Password Strength' },
+  strength_weak: { id: 'Lemah', en: 'Weak' },
+  strength_medium: { id: 'Sedang', en: 'Medium' },
+  strength_strong: { id: 'Kuat', en: 'Strong' },
+  registered_since: { id: 'Terdaftar Sejak', en: 'Registered Since' },
+  last_updated: { id: 'Terakhir Diperbarui', en: 'Last Updated' },
+  manage_profile: { id: 'Kelola Profil & Keamanan Akun', en: 'Manage Profile & Account Security' },
 } as const;
 
 export type DictionaryKey = keyof typeof DICTIONARY;
@@ -306,6 +339,11 @@ export const MODULE_SYNONYMS: Record<string, ModuleBilingualMeta> = {
     id: 'Executive Dashboard',
     en: 'Executive Dashboard',
     keywords: ['dashboard', 'beranda', 'command', 'center', 'ringkasan', 'kpi', 'omzet', 'kas', 'grafik', 'peringatan', 'alert', 'tugas', 'hst'],
+  },
+  '/profile': {
+    id: 'Profil & Keamanan Akun',
+    en: 'Profile & Account Security',
+    keywords: ['profil', 'profile', 'akun', 'account', 'password', 'sandi', 'ganti', 'keamanan', 'security', 'email', 'nama'],
   },
   '/production/sessions': {
     id: 'Sesi Tanam',
