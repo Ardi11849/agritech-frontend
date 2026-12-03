@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { extractErrorMessage } from '@/modules/core/utils/error';
+import { triggerGlobalToast } from '@/modules/core/context/ToastContext';
 import { taxService } from '../services/tax.service';
 import {
   TaxDashboardData,
@@ -21,6 +22,7 @@ export function useTaxDashboard() {
   // Modals
   const [isPayModalOpen, setIsPayModalOpen] = useState(false);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
+  const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
   const [deletingReportId, setDeletingReportId] = useState<string | null>(null);
 
   const fetchDashboard = useCallback(async () => {
@@ -74,6 +76,10 @@ export function useTaxDashboard() {
       await taxService.payTax(payload);
       await fetchDashboard();
       setIsPayModalOpen(false);
+      triggerGlobalToast({
+        type: 'success',
+        message: 'Pelunasan pajak bulanan berhasil dicatat.',
+      });
     } catch (err: unknown) {
       const msg = extractErrorMessage(err);
       setError(msg);
@@ -90,6 +96,10 @@ export function useTaxDashboard() {
       await taxService.updateTaxSettings(payload);
       await fetchDashboard();
       setIsSettingsModalOpen(false);
+      triggerGlobalToast({
+        type: 'success',
+        message: 'Status Wajib Pajak & tarif berhasil diperbarui.',
+      });
     } catch (err: unknown) {
       const msg = extractErrorMessage(err);
       setError(msg);
@@ -128,6 +138,8 @@ export function useTaxDashboard() {
     setIsPayModalOpen,
     isSettingsModalOpen,
     setIsSettingsModalOpen,
+    isGuideModalOpen,
+    setIsGuideModalOpen,
     deletingReportId,
     setDeletingReportId,
     handlePayTax,

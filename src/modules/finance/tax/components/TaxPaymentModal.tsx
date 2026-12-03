@@ -89,10 +89,21 @@ const TaxPaymentContent: React.FC<TaxPaymentContentProps> = ({
           <div className="p-3.5 rounded-xl bg-[#080D1A] border border-slate-800 space-y-1.5 text-xs font-mono">
             <div className="flex justify-between text-slate-400 font-sans">
               <span>Omzet Bruto Periode:</span>
-              <span translate="no" className="notranslate font-semibold text-slate-200">
+              <span translate="no" className="notranslate font-semibold text-slate-200 font-mono">
                 Rp {currentPeriod.total_revenue.toLocaleString('id-ID', { minimumFractionDigits: 2 })}
               </span>
             </div>
+            {currentPeriod.taxpayer_type === 'Individual' &&
+              currentPeriod.taxable_revenue < currentPeriod.total_revenue && (
+                <div className="flex justify-between text-slate-400 font-sans">
+                  <span>
+                    Dasar Kena Pajak (<span translate="no" className="notranslate">DPP</span>):
+                  </span>
+                  <span translate="no" className="notranslate font-semibold text-amber-300 font-mono">
+                    Rp {currentPeriod.taxable_revenue.toLocaleString('id-ID', { minimumFractionDigits: 2 })}
+                  </span>
+                </div>
+              )}
             <div className="flex justify-between border-t border-slate-800/80 pt-1.5 font-bold text-emerald-400">
               <span className="font-sans">Nominal Pajak ({currentPeriod.tax_rate_percent}%):</span>
               <span translate="no" className="notranslate text-sm">

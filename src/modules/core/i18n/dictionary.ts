@@ -200,6 +200,31 @@ export const DICTIONARY = {
   tax_warning_h7: { id: 'Segera Setor (H-7)', en: 'Urgent Payment (H-7)' },
   tax_overdue: { id: 'Jatuh Tempo Terlewat', en: 'Tax Overdue' },
 
+  // --- Upgrade Pajak: Jenis Wajib Pajak, Kuota 500 Juta, & Panduan ---
+  taxpayer_type: { id: 'Jenis Wajib Pajak', en: 'Taxpayer Type' },
+  taxpayer_individual: { id: 'WP Orang Pribadi', en: 'Individual Taxpayer' },
+  taxpayer_corporate: { id: 'WP Badan Usaha', en: 'Corporate Taxpayer' },
+  taxpayer_individual_desc: {
+    id: 'Bebas PPh Final 0,5% hingga omzet kumulatif Rp 500 Juta / tahun (UU HPP & PP 55/2022).',
+    en: 'Exempt from 0.5% Final Income Tax up to Rp 500M cumulative annual turnover (UU HPP & PP 55/2022).',
+  },
+  taxpayer_corporate_desc: {
+    id: 'PPh Final 0,5% dikenakan langsung sejak Rupiah pertama omzet (CV / PT / Koperasi / Firma).',
+    en: '0.5% Final Income Tax applies from the first Rupiah of turnover (CV / PT / Cooperative / Firm).',
+  },
+  tax_free_threshold: { id: 'Batas Omzet Bebas Pajak Tahunan', en: 'Annual Tax-Free Turnover Threshold' },
+  tax_exempt: { id: 'Bebas Pajak', en: 'Tax Exempt' },
+  tax_exempt_banner_title: { id: 'Bebas Pajak — Di Bawah Batas Omzet Rp 500 Juta', en: 'Tax Exempt — Below Rp 500M Turnover Threshold' },
+  ytd_cumulative_revenue: { id: 'Omzet Kumulatif Tahunan (YTD)', en: 'Year-to-Date (YTD) Cumulative Revenue' },
+  remaining_tax_free_quota: { id: 'Sisa Kuota Bebas Pajak', en: 'Remaining Tax-Free Quota' },
+  taxable_revenue_dpp: { id: 'Omzet Kena Pajak (DPP)', en: 'Taxable Revenue (Tax Base)' },
+  quota_near_limit: { id: 'Mendekati batas omzet kena pajak', en: 'Approaching taxable turnover threshold' },
+  quota_exceeded: { id: 'Batas Rp 500 Juta terlampaui — PPh 0,5% aktif', en: 'Rp 500M threshold exceeded — 0.5% tax active' },
+  tax_guide_button: { id: 'Panduan & Dasar Hukum', en: 'Tax Guide & Legal Basis' },
+  tax_guide_title: { id: 'Panduan Dasar Hukum & Tata Cara Bayar Pajak', en: 'Legal Basis & Tax Payment Guide' },
+  tax_legal_references: { id: 'Dasar Hukum & Portal Resmi', en: 'Legal Basis & Official Portals' },
+  tax_payment_steps: { id: '4 Langkah Cara Bayar Pajak (e-Billing)', en: '4 Steps to Pay Tax (e-Billing)' },
+
   // --- Istilah Agronomi & Gudang Spesifik ---
   hst: { id: 'HST', en: 'DAT' }, // Hari Setelah Tanam <-> Days After Transplanting
   dat: { id: 'HST', en: 'DAT' },

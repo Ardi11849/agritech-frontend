@@ -29,11 +29,19 @@ export const OperationalAlerts: React.FC<OperationalAlertsProps> = ({
   taxAlert,
   isLoading = false,
 }) => {
+  const activeTaxAlert =
+    taxAlert &&
+    taxAlert.alert_status !== 'EXEMPT' &&
+    taxAlert.alert_status !== 'PAID' &&
+    taxAlert.estimated_tax_amount > 0
+      ? taxAlert
+      : null;
+
   const totalAlerts =
     unreportedSessions.length +
     criticalStockItems.length +
     expiringAllocations.length +
-    (taxAlert ? 1 : 0);
+    (activeTaxAlert ? 1 : 0);
 
   if (isLoading) {
     return (
@@ -210,52 +218,55 @@ export const OperationalAlerts: React.FC<OperationalAlertsProps> = ({
               </div>
             ))}
 
-            {/* 4. Kewajiban Pajak UMKM (PPh Final 0.5%) */}
-            {taxAlert && (
+            {/* 4. Kewajiban Pajak UMKM (PPh Final) */}
+            {activeTaxAlert && (
               <div
                 className={`p-3.5 rounded-xl bg-[#0F1626] border-l-4 ${
-                  taxAlert.alert_status === 'OVERDUE'
+                  activeTaxAlert.alert_status === 'OVERDUE'
                     ? 'border-l-rose-600'
-                    : taxAlert.alert_status === 'WARNING_H7'
+                    : activeTaxAlert.alert_status === 'WARNING_H7'
                     ? 'border-l-amber-500'
                     : 'border-l-emerald-500'
                 } border border-slate-800 flex items-center justify-between gap-3 hover:border-slate-700 transition-colors`}
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <LuReceipt
                       className={`w-4 h-4 flex-shrink-0 ${
-                        taxAlert.alert_status === 'OVERDUE'
+                        activeTaxAlert.alert_status === 'OVERDUE'
                           ? 'text-rose-400'
-                          : taxAlert.alert_status === 'WARNING_H7'
+                          : activeTaxAlert.alert_status === 'WARNING_H7'
                           ? 'text-amber-400'
                           : 'text-emerald-400'
                       }`}
                     />
                     <span className="text-xs font-bold text-white truncate notranslate" translate="no">
-                      PPh Final UMKM (0.5%)
+                      PPh Final UMKM ({activeTaxAlert.tax_rate_percent}%)
+                    </span>
+                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      {activeTaxAlert.taxpayer_type === 'Corporate' ? 'WP Badan' : 'WP OP'}
                     </span>
                     <span
                       className={`text-[10px] font-mono px-1.5 py-0.5 rounded border notranslate ${
-                        taxAlert.alert_status === 'OVERDUE'
+                        activeTaxAlert.alert_status === 'OVERDUE'
                           ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse'
-                          : taxAlert.alert_status === 'WARNING_H7'
+                          : activeTaxAlert.alert_status === 'WARNING_H7'
                           ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
                           : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                       }`}
                       translate="no"
                     >
-                      {taxAlert.alert_status === 'OVERDUE'
+                      {activeTaxAlert.alert_status === 'OVERDUE'
                         ? 'LEWAT TEMPO'
-                        : `Sisa ${taxAlert.days_remaining} Hari`}
+                        : `Sisa ${activeTaxAlert.days_remaining} Hari`}
                     </span>
                   </div>
                   <p className="text-xs text-slate-400 mt-1 truncate">
                     Estimasi Pajak:{' '}
                     <span className="font-semibold text-rose-300 notranslate" translate="no">
-                      Rp {taxAlert.estimated_tax_amount.toLocaleString('id-ID')}
+                      Rp {activeTaxAlert.estimated_tax_amount.toLocaleString('id-ID')}
                     </span>{' '}
-                    • Jatuh tempo {taxAlert.deadline_date}
+                    • Jatuh tempo {activeTaxAlert.deadline_date}
                   </p>
                 </div>
 

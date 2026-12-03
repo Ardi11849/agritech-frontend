@@ -1,15 +1,17 @@
 'use client';
 
 import React from 'react';
-import { FaSync, FaReceipt } from 'react-icons/fa';
+import { FaSync, FaReceipt, FaBookOpen } from 'react-icons/fa';
 import { PageHeader } from '@/modules/core/components/ui/PageHeader';
 import { useTaxDashboard } from '../hooks/useTaxDashboard';
 import { TaxAlertBanner } from '../components/TaxAlertBanner';
+import { TaxThresholdCard } from '../components/TaxThresholdCard';
 import { TaxPeriodSelector } from '../components/TaxPeriodSelector';
 import { TaxSummaryCards } from '../components/TaxSummaryCards';
 import { TaxPaymentModal } from '../components/TaxPaymentModal';
 import { TaxSettingsModal } from '../components/TaxSettingsModal';
 import { TaxHistoryTable } from '../components/TaxHistoryTable';
+import { TaxGuidePanel } from '../components/TaxGuidePanel';
 
 export const TaxDashboardView: React.FC = () => {
   const {
@@ -25,6 +27,8 @@ export const TaxDashboardView: React.FC = () => {
     setIsPayModalOpen,
     isSettingsModalOpen,
     setIsSettingsModalOpen,
+    isGuideModalOpen,
+    setIsGuideModalOpen,
     handlePayTax,
     handleUpdateSettings,
     handleDeleteReport,
@@ -39,20 +43,33 @@ export const TaxDashboardView: React.FC = () => {
     }
   };
 
+  const currentPeriod = dashboardData?.current_period;
+  const canShowPayButton =
+    !!currentPeriod &&
+    currentPeriod.status !== 'Paid' &&
+    currentPeriod.alert_status !== 'EXEMPT' &&
+    !currentPeriod.is_tax_exempt;
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
       <PageHeader
         title="Manajemen Perpajakan & PPh Final UMKM"
-        description="Perhitungan otomatis PPh Final UMKM (0,5%) dari omzet realized dan monitoring tenggat setor pajak tanggal 15"
+        description="Kalkulasi PPh Final UMKM (UU HPP & PP 55/2022), pelacakan omzet kumulatif YTD, dan panduan setor pajak"
         actions={[
+          {
+            label: 'Panduan & Dasar Hukum',
+            icon: <FaBookOpen className="w-3.5 h-3.5" />,
+            onClick: () => setIsGuideModalOpen(true),
+            variant: 'secondary',
+          },
           {
             label: 'Segarkan Data',
             icon: <FaSync className="w-3.5 h-3.5" />,
             onClick: refreshDashboard,
             variant: 'secondary',
           },
-          dashboardData?.current_period.status !== 'Paid'
+          canShowPayButton
             ? {
                 label: 'Catat Pelunasan Pajak',
                 icon: <FaReceipt className="w-3.5 h-3.5" />,
@@ -80,14 +97,24 @@ export const TaxDashboardView: React.FC = () => {
         </div>
       )}
 
-      {/* Period Selector & Tax Settings Trigger */}
+      {/* Period Selector & Tax Settings / Guide Triggers */}
       <TaxPeriodSelector
         selectedMonth={selectedMonth}
         selectedYear={selectedYear}
+        taxpayerType={dashboardData?.settings.taxpayer_type}
         onMonthChange={setSelectedMonth}
         onYearChange={setSelectedYear}
         onOpenSettings={() => setIsSettingsModalOpen(true)}
+        onOpenGuide={() => setIsGuideModalOpen(true)}
       />
+
+      {/* Loading Skeleton for Banner & Threshold Card */}
+      {isLoading && !dashboardData && (
+        <div className="space-y-4">
+          <div className="h-20 rounded-2xl bg-slate-800/40 animate-pulse" />
+          <div className="h-36 rounded-2xl bg-slate-800/40 animate-pulse" />
+        </div>
+      )}
 
       {/* Dynamic Tax Alert Banner */}
       {dashboardData && (
@@ -98,6 +125,16 @@ export const TaxDashboardView: React.FC = () => {
           periodMonth={dashboardData.current_period.period_month}
           periodYear={dashboardData.current_period.period_year}
           estimatedTaxAmount={dashboardData.current_period.estimated_tax_amount}
+          ytdCumulativeRevenue={dashboardData.current_period.ytd_cumulative_revenue}
+          taxFreeThreshold={dashboardData.current_period.tax_free_threshold}
+        />
+      )}
+
+      {/* Annual Tax-Free Threshold Progress Card (Individual Only) */}
+      {dashboardData && (
+        <TaxThresholdCard
+          currentPeriod={dashboardData.current_period}
+          isLoading={isLoading}
         />
       )}
 
@@ -120,6 +157,9 @@ export const TaxDashboardView: React.FC = () => {
         />
       )}
 
+      {/* Collapsible Tax Guide & Legal Basis Section */}
+      <TaxGuidePanel variant="collapsible" />
+
       {/* Pay Tax Modal */}
       {dashboardData && (
         <TaxPaymentModal
@@ -135,7 +175,7 @@ export const TaxDashboardView: React.FC = () => {
       {/* Settings Modal */}
       {dashboardData && (
         <TaxSettingsModal
-          key={`${dashboardData.settings.modify_at}-${dashboardData.settings.rate}-${isSettingsModalOpen}`}
+          key={`${dashboardData.settings.modify_at}-${dashboardData.settings.rate}-${dashboardData.settings.taxpayer_type}-${dashboardData.settings.tax_free_threshold}-${isSettingsModalOpen}`}
           isOpen={isSettingsModalOpen}
           settings={dashboardData.settings}
           onClose={() => setIsSettingsModalOpen(false)}
@@ -143,6 +183,13 @@ export const TaxDashboardView: React.FC = () => {
           isSubmitting={isSubmitting}
         />
       )}
+
+      {/* Tax Guide Modal */}
+      <TaxGuidePanel
+        variant="modal"
+        isOpen={isGuideModalOpen}
+        onClose={() => setIsGuideModalOpen(false)}
+      />
     </div>
   );
 };

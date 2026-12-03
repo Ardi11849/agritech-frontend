@@ -3,13 +3,16 @@
 // ==========================================
 
 export type TaxStatus = 'Unpaid' | 'Paid';
-export type TaxAlertStatus = 'PAID' | 'NORMAL' | 'WARNING_H7' | 'OVERDUE';
+export type TaxpayerType = 'Individual' | 'Corporate';
+export type TaxAlertStatus = 'PAID' | 'EXEMPT' | 'NORMAL' | 'WARNING_H7' | 'OVERDUE';
 
 export interface TaxSettings {
   id: string;
   scheme_name: string;
-  rate: number;         // Pecahan desimal 0.0050
-  rate_percent: number; // Persentase 0.50
+  rate: number;                // Pecahan desimal 0.0050
+  rate_percent: number;        // Persentase 0.50
+  taxpayer_type: TaxpayerType; // 'Individual' | 'Corporate'
+  tax_free_threshold: number;  // Default 500000000 untuk Individual, 0 untuk Corporate
   description: string;
   modify_at: string;
   modify_by: string;
@@ -23,6 +26,14 @@ export interface TaxCurrentPeriod {
   realized_sales_count: number;
   tax_rate: number;
   tax_rate_percent: number;
+  taxpayer_type: TaxpayerType;
+  tax_free_threshold: number;
+  ytd_revenue_before_period: number;
+  ytd_cumulative_revenue: number;
+  taxable_revenue: number;
+  remaining_tax_free_quota: number;
+  threshold_usage_percent: number;
+  is_tax_exempt: boolean;
   estimated_tax_amount: number;
   status: TaxStatus;
   deadline_date: string;
@@ -74,5 +85,7 @@ export interface PayTaxPayload {
 export interface UpdateTaxSettingsPayload {
   scheme_name: string;
   rate: number; // Pecahan desimal (0.50% -> 0.0050)
+  taxpayer_type?: TaxpayerType;
+  tax_free_threshold?: number;
   description?: string;
 }

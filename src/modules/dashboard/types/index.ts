@@ -1,5 +1,7 @@
 // agritech-frontend/src/modules/dashboard/types/index.ts
 
+import type { TaxAlertStatus, TaxpayerType } from '@/modules/finance/tax/types';
+
 export interface FinanceStats {
   totalRealizedRevenue: number;
   totalPaidInflow: number;
@@ -80,11 +82,14 @@ export interface TaxObligationAlert {
   period_month: number;
   period_year: number;
   total_revenue: number;
+  taxable_revenue: number;
   estimated_tax_amount: number;
+  tax_rate_percent: number;
+  taxpayer_type: TaxpayerType;
   deadline_date: string;
   days_remaining: number;
   status: 'Unpaid' | 'Paid';
-  alert_status: 'PAID' | 'NORMAL' | 'WARNING_H7' | 'OVERDUE';
+  alert_status: TaxAlertStatus;
 }
 
 export interface QuickTaskFormData {

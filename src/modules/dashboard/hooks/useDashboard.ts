@@ -113,13 +113,18 @@ export function useDashboard() {
         if (
           currentPeriod &&
           currentPeriod.status === 'Unpaid' &&
+          currentPeriod.alert_status !== 'EXEMPT' &&
+          !currentPeriod.is_tax_exempt &&
           Number(currentPeriod.estimated_tax_amount) > 0
         ) {
           setTaxAlert({
             period_month: currentPeriod.period_month,
             period_year: currentPeriod.period_year,
             total_revenue: Number(currentPeriod.total_revenue) || 0,
+            taxable_revenue: Number(currentPeriod.taxable_revenue) || 0,
             estimated_tax_amount: Number(currentPeriod.estimated_tax_amount) || 0,
+            tax_rate_percent: Number(currentPeriod.tax_rate_percent) || 0.5,
+            taxpayer_type: currentPeriod.taxpayer_type || 'Individual',
             deadline_date: currentPeriod.deadline_date,
             days_remaining: Number(currentPeriod.days_remaining) || 0,
             status: currentPeriod.status,
