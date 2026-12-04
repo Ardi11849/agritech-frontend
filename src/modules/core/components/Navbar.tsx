@@ -15,8 +15,9 @@ export const Navbar = () => {
 
   const navLinks = [
     { name: t('home'), href: '/' },
-    { name: t('dashboard'), href: '/dashboard' },
-    { name: t('features'), href: '#features' },
+    { name: t('nav_pillars'), href: '/#pillars' },
+    { name: t('nav_workflow'), href: '/#workflow' },
+    { name: t('nav_architecture'), href: '/#architecture' },
   ];
 
   const isActive = (path: string) => pathname === path;
@@ -61,7 +62,7 @@ export const Navbar = () => {
               href="/login"
               className="text-sm font-medium text-slate-300 hover:text-white transition-colors px-2 py-1"
             >
-              Sign In
+              {t('sign_in_short')}
             </Link>
             <Link
               href="/dashboard"
@@ -124,7 +125,7 @@ export const Navbar = () => {
               className="block w-full text-center px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800 rounded-lg"
               onClick={() => setIsOpen(false)}
             >
-              Sign In
+              {t('sign_in_short')}
             </Link>
             <Link
               href="/dashboard"

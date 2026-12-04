@@ -356,6 +356,62 @@ export const DICTIONARY = {
   },
   export_csv_spt: { id: 'Export CSV (Excel / SPT)', en: 'Export CSV (Excel / SPT)' },
   print_save_pdf: { id: 'Cetak / Simpan PDF', en: 'Print / Save PDF' },
+
+  // --- Landing Page Showcase & Navbar/Footer ---
+  sign_in_short: { id: 'Masuk', en: 'Sign In' },
+  nav_pillars: { id: '5 Pilar', en: '5 Pillars' },
+  nav_workflow: { id: 'Alur Kerja', en: 'Workflow' },
+  nav_architecture: { id: 'Arsitektur', en: 'Architecture' },
+  hero_badge: {
+    id: 'Smart Agriculture ERP • Arsitektur 5 Pilar',
+    en: 'Smart Agriculture ERP • 5-Pillar Architecture',
+  },
+  hero_title_line1: {
+    id: 'Pertanian Presisi dari Bibit hingga',
+    en: 'Precision Farming from Seedlings to',
+  },
+  hero_title_highlight: {
+    id: 'Laporan Keuangan & Pajak',
+    en: 'Financial Reports & Tax Compliance',
+  },
+  hero_subtitle: {
+    id: 'Kelola kebun aeroponik & hidroponik secara terpadu: telemetri harian, gudang Moving Average Cost, HPP prorata, cetak Invoice & Surat Jalan, PPh Final UMKM, hingga AI Audit dalam satu platform.',
+    en: 'Manage aeroponic & hydroponic farms end-to-end: daily telemetry, Moving Average Cost inventory, prorated COGS, printable Invoices & Delivery Notes, MSME tax, and AI Audit in one platform.',
+  },
+  explore_pillars: { id: 'Eksplorasi 5 Pilar', en: 'Explore 5 Pillars' },
+  pillars_section_title: {
+    id: 'Satu Platform untuk Seluruh Siklus Agribisnis',
+    en: 'One Platform for the Entire Agribusiness Lifecycle',
+  },
+  pillars_section_subtitle: {
+    id: 'Lima pilar domain terintegrasi plus Executive Command Center untuk operasional kebun yang terukur dan akuntabel.',
+    en: 'Five integrated domain pillars plus an Executive Command Center for measurable, accountable farm operations.',
+  },
+  workflow_section_title: {
+    id: 'Alur Kerja Terintegrasi: Farm-to-Finance',
+    en: 'Integrated Workflow: Farm-to-Finance',
+  },
+  workflow_section_subtitle: {
+    id: 'Data mengalir otomatis lintas modul tanpa input ganda, dari penjadwalan tanam hingga pelaporan pajak tahunan.',
+    en: 'Data flows automatically across modules with zero double-entry, from planting schedules to annual tax reporting.',
+  },
+  arch_section_title: {
+    id: 'Fondasi Rekayasa Berstandar Enterprise',
+    en: 'Enterprise-Grade Engineering Foundation',
+  },
+  arch_section_subtitle: {
+    id: 'Dibangun dengan fokus pada akurasi finansial, keamanan akses berlapis, dan performa responsif.',
+    en: 'Built with a focus on financial precision, fail-closed security, and responsive performance.',
+  },
+  cta_final_title: {
+    id: 'Siap Mengelola Kebun Presisi Secara Terukur?',
+    en: 'Ready to Manage Your Precision Farm Measurably?',
+  },
+  cta_final_subtitle: {
+    id: 'Jelajahi Executive Dashboard 5-Pilar dan rasakan integrasi operasional kebun hingga laporan keuangan secara langsung.',
+    en: 'Explore the 5-Pillar Executive Dashboard and experience seamless farm-to-finance operations firsthand.',
+  },
+  login_portal: { id: 'Login Portal', en: 'Login Portal' },
 } as const;
 
 export type DictionaryKey = keyof typeof DICTIONARY;
