@@ -89,3 +89,37 @@ export interface UpdateTaxSettingsPayload {
   tax_free_threshold?: number;
   description?: string;
 }
+
+export interface TaxAnnualMonthRow {
+  month: number;
+  month_name: string;
+  realized_sales_count: number;
+  gross_revenue: number;
+  cumulative_ytd_revenue: number;
+  taxable_revenue: number;
+  tax_amount: number;
+  status: TaxStatus;
+  is_tax_exempt: boolean;
+  billing_code: string;
+  payment_date: string | null;
+}
+
+export interface TaxAnnualTotals {
+  total_sales_count: number;
+  total_gross_revenue: number;
+  total_taxable_revenue: number;
+  total_tax_payable: number;
+  total_tax_paid: number;
+  total_tax_unpaid: number;
+}
+
+export interface TaxAnnualRecapResponse {
+  year: number;
+  taxpayer_type: TaxpayerType;
+  scheme_name: string;
+  tax_rate: number;
+  tax_rate_percent: number;
+  tax_free_threshold: number;
+  months: TaxAnnualMonthRow[];
+  totals: TaxAnnualTotals;
+}

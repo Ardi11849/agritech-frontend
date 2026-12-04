@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { FaCalendarAlt, FaCog, FaBookOpen, FaUser, FaBuilding } from 'react-icons/fa';
+import { FaCalendarAlt, FaCog, FaBookOpen, FaUser, FaBuilding, FaTable } from 'react-icons/fa';
 import { TaxpayerType } from '../types';
 
 interface TaxPeriodSelectorProps {
@@ -12,6 +12,7 @@ interface TaxPeriodSelectorProps {
   onYearChange: (year: number) => void;
   onOpenSettings: () => void;
   onOpenGuide: () => void;
+  onOpenAnnualRecap: () => void;
 }
 
 const MONTHS = [
@@ -37,6 +38,7 @@ export const TaxPeriodSelector: React.FC<TaxPeriodSelectorProps> = ({
   onYearChange,
   onOpenSettings,
   onOpenGuide,
+  onOpenAnnualRecap,
 }) => {
   const currentYear = new Date().getFullYear();
   const years = [currentYear - 2, currentYear - 1, currentYear, currentYear + 1];
@@ -97,6 +99,15 @@ export const TaxPeriodSelector: React.FC<TaxPeriodSelectorProps> = ({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={onOpenAnnualRecap}
+          className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-indigo-300 border border-indigo-500/30 bg-indigo-500/15 hover:bg-indigo-500/25 hover:text-indigo-200 transition-colors cursor-pointer"
+        >
+          <FaTable className="w-3.5 h-3.5 text-indigo-400" />
+          <span>Rekap SPT Tahunan</span>
+        </button>
+
         <button
           type="button"
           onClick={onOpenGuide}

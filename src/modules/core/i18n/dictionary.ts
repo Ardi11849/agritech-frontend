@@ -326,6 +326,36 @@ export const DICTIONARY = {
   registered_since: { id: 'Terdaftar Sejak', en: 'Registered Since' },
   last_updated: { id: 'Terakhir Diperbarui', en: 'Last Updated' },
   manage_profile: { id: 'Kelola Profil & Keamanan Akun', en: 'Manage Profile & Account Security' },
+
+  // --- Identitas & Rekening Usaha (/masters/company) ---
+  company_profile: { id: 'Identitas Usaha', en: 'Company Profile' },
+  company_profile_title: { id: 'Identitas & Rekening Usaha', en: 'Business Identity & Bank Account' },
+  company_profile_subtitle: {
+    id: 'Pengaturan kop resmi, legalitas opsional, dan rekening transfer untuk dokumen cetak',
+    en: 'Configure official letterhead, optional legal IDs, and bank details for printed documents',
+  },
+  business_identity_section: { id: 'Identitas & Kontak Usaha', en: 'Business Identity & Contact' },
+  legal_tax_section: { id: 'Legalitas & Perpajakan (Opsional)', en: 'Legal & Tax IDs (Optional)' },
+  bank_invoice_section: { id: 'Rekening Pembayaran & Footer Invoice', en: 'Payment Account & Invoice Footer' },
+  live_letterhead_preview: { id: 'Live Preview Kop Dokumen', en: 'Live Letterhead Preview' },
+  save_company_profile: { id: 'Simpan Identitas Usaha', en: 'Save Business Profile' },
+
+  // --- Cetak Invoice & Surat Jalan (/finance/sales) ---
+  print_invoice: { id: 'Cetak Invoice', en: 'Print Invoice' },
+  print_delivery_note: { id: 'Cetak Surat Jalan', en: 'Print Delivery Note' },
+  invoice_doc_title: { id: 'INVOICE / FAKTUR PENJUALAN', en: 'SALES INVOICE' },
+  delivery_note_doc_title: { id: 'SURAT JALAN / BUKTI PENGIRIMAN', en: 'DELIVERY NOTE' },
+  free_shipping_subsidy: { id: 'Gratis Ongkir (Subsidi Penjual)', en: 'Free Shipping (Seller Subsidy)' },
+  payment_transfer_info: { id: 'Instruksi Pembayaran Transfer', en: 'Bank Transfer Instructions' },
+
+  // --- Rekap SPT Tahunan (/finance/tax) ---
+  annual_spt_recap: { id: 'Rekap SPT Tahunan', en: 'Annual Tax Recap (SPT)' },
+  annual_spt_title: {
+    id: 'Rekapitulasi Peredaran Bruto & PPh Final Tahun Pajak',
+    en: 'Annual Gross Turnover & Final Tax Recap for Tax Year',
+  },
+  export_csv_spt: { id: 'Export CSV (Excel / SPT)', en: 'Export CSV (Excel / SPT)' },
+  print_save_pdf: { id: 'Cetak / Simpan PDF', en: 'Print / Save PDF' },
 } as const;
 
 export type DictionaryKey = keyof typeof DICTIONARY;
@@ -389,6 +419,11 @@ export const MODULE_SYNONYMS: Record<string, ModuleBilingualMeta> = {
     id: 'Pelanggan & Pembeli',
     en: 'Customers & Buyers',
     keywords: ['pelanggan', 'customer', 'buyer', 'pembeli', 'klien'],
+  },
+  '/masters/company': {
+    id: 'Identitas & Rekening Usaha',
+    en: 'Company Profile & Bank',
+    keywords: ['company', 'perusahaan', 'usaha', 'identitas', 'kop', 'rekening', 'bank', 'npwp', 'nib', 'invoice', 'surat jalan'],
   },
   '/masters/users': {
     id: 'Pengguna Sistem',

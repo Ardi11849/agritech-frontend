@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { FaSync, FaReceipt, FaBookOpen } from 'react-icons/fa';
 import { PageHeader } from '@/modules/core/components/ui/PageHeader';
 import { useTaxDashboard } from '../hooks/useTaxDashboard';
@@ -12,6 +12,7 @@ import { TaxPaymentModal } from '../components/TaxPaymentModal';
 import { TaxSettingsModal } from '../components/TaxSettingsModal';
 import { TaxHistoryTable } from '../components/TaxHistoryTable';
 import { TaxGuidePanel } from '../components/TaxGuidePanel';
+import { TaxAnnualRecapModal } from '../components/TaxAnnualRecapModal';
 
 export const TaxDashboardView: React.FC = () => {
   const {
@@ -34,6 +35,8 @@ export const TaxDashboardView: React.FC = () => {
     handleDeleteReport,
     refreshDashboard,
   } = useTaxDashboard();
+
+  const [isAnnualRecapOpen, setIsAnnualRecapOpen] = useState(false);
 
   const handleDeleteReportSafe = async (reportId: string) => {
     try {
@@ -97,7 +100,7 @@ export const TaxDashboardView: React.FC = () => {
         </div>
       )}
 
-      {/* Period Selector & Tax Settings / Guide Triggers */}
+      {/* Period Selector & Tax Settings / Guide / SPT Triggers */}
       <TaxPeriodSelector
         selectedMonth={selectedMonth}
         selectedYear={selectedYear}
@@ -106,6 +109,7 @@ export const TaxDashboardView: React.FC = () => {
         onYearChange={setSelectedYear}
         onOpenSettings={() => setIsSettingsModalOpen(true)}
         onOpenGuide={() => setIsGuideModalOpen(true)}
+        onOpenAnnualRecap={() => setIsAnnualRecapOpen(true)}
       />
 
       {/* Loading Skeleton for Banner & Threshold Card */}
@@ -189,6 +193,13 @@ export const TaxDashboardView: React.FC = () => {
         variant="modal"
         isOpen={isGuideModalOpen}
         onClose={() => setIsGuideModalOpen(false)}
+      />
+
+      {/* Annual SPT Recap Modal */}
+      <TaxAnnualRecapModal
+        isOpen={isAnnualRecapOpen}
+        initialYear={selectedYear}
+        onClose={() => setIsAnnualRecapOpen(false)}
       />
     </div>
   );

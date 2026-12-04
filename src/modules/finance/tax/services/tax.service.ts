@@ -6,6 +6,7 @@ import {
   UpdateTaxSettingsPayload,
   TaxReport,
   TaxSettings,
+  TaxAnnualRecapResponse,
 } from '../types';
 
 export const taxService = {
@@ -36,5 +37,11 @@ export const taxService = {
 
   deleteTaxReport: async (id: string): Promise<ApiResponse<null>> => {
     return del<ApiResponse<null>>(`/api/v1/finance/tax/reports/${id}`);
+  },
+
+  getAnnualRecap: async (year?: number): Promise<ApiResponse<TaxAnnualRecapResponse>> => {
+    const params: Record<string, number | undefined> = {};
+    if (year !== undefined) params.year = year;
+    return get<ApiResponse<TaxAnnualRecapResponse>>('/api/v1/finance/tax/annual-recap', params);
   },
 };

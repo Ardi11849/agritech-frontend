@@ -1,6 +1,15 @@
-import React from 'react';
+'use client';
+
+import React, { useState, useEffect, useCallback } from 'react';
 import { FaTimes, FaFileInvoiceDollar, FaPrint, FaTruck } from 'react-icons/fa';
 import { SaleItem } from '../types';
+import { PrintPortal } from '@/modules/core/components/print/PrintPortal';
+import { companyService } from '@/modules/masters/company/services/company.service';
+import {
+  CompanyProfile,
+  DEFAULT_COMPANY_PROFILE,
+} from '@/modules/masters/company/types';
+import { SalesPrintDocument, SalesPrintMode } from './SalesPrintDocument';
 
 interface SaleDetailModalProps {
   sale: SaleItem | null;
@@ -8,11 +17,58 @@ interface SaleDetailModalProps {
 }
 
 export const SaleDetailModal: React.FC<SaleDetailModalProps> = ({ sale, onClose }) => {
-  if (!sale) return null;
+  const [printMode, setPrintMode] = useState<SalesPrintMode | null>(null);
+  const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
+  const [isPreparingPrint, setIsPreparingPrint] = useState(false);
 
-  const handlePrint = () => {
-    window.print();
-  };
+  const handlePrintMode = useCallback(
+    async (mode: SalesPrintMode) => {
+      setIsPreparingPrint(true);
+      let resolvedCompany = companyProfile;
+      if (!resolvedCompany) {
+        try {
+          const res = await companyService.getCompanyProfile();
+          resolvedCompany = res.data || DEFAULT_COMPANY_PROFILE;
+        } catch {
+          resolvedCompany = DEFAULT_COMPANY_PROFILE;
+        }
+        setCompanyProfile(resolvedCompany);
+      }
+
+      setPrintMode(mode);
+      setIsPreparingPrint(false);
+    },
+    [companyProfile]
+  );
+
+  useEffect(() => {
+    if (!printMode) return;
+
+    let cancelled = false;
+    const onAfterPrint = () => {
+      if (!cancelled) {
+        setPrintMode(null);
+      }
+    };
+
+    window.addEventListener('afterprint', onAfterPrint, { once: true });
+
+    const raf1 = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!cancelled) {
+          window.print();
+        }
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf1);
+      window.removeEventListener('afterprint', onAfterPrint);
+    };
+  }, [printMode]);
+
+  if (!sale) return null;
 
   const fulfillmentColor =
     sale.fulfillment_rate_percent >= 90
@@ -210,24 +266,47 @@ export const SaleDetailModal: React.FC<SaleDetailModalProps> = ({ sale, onClose 
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-slate-800 bg-[#111827] flex items-center justify-between">
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors cursor-pointer"
-          >
-            <FaPrint className="w-3.5 h-3.5" />
-            <span>Cetak Faktur</span>
-          </button>
+        <div className="p-4 border-t border-slate-800 bg-[#111827] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <button
+              type="button"
+              disabled={isPreparingPrint}
+              onClick={() => handlePrintMode('invoice')}
+              className="min-h-[44px] sm:min-h-0 flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors cursor-pointer shadow-sm shadow-emerald-900/30 disabled:opacity-50"
+            >
+              <FaPrint className="w-3.5 h-3.5" />
+              <span>Cetak Invoice</span>
+            </button>
+            <button
+              type="button"
+              disabled={isPreparingPrint}
+              onClick={() => handlePrintMode('delivery_note')}
+              className="min-h-[44px] sm:min-h-0 flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-sky-300 bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/30 transition-colors cursor-pointer disabled:opacity-50"
+            >
+              <FaTruck className="w-3.5 h-3.5" />
+              <span>Cetak Surat Jalan</span>
+            </button>
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-all cursor-pointer shadow-sm shadow-emerald-900/30"
+            className="min-h-[44px] sm:min-h-0 px-5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer"
           >
             Tutup
           </button>
         </div>
       </div>
+
+      {/* Isolated White-Paper Print Portal (A4 Portrait) */}
+      {printMode && (
+        <PrintPortal orientation="portrait">
+          <SalesPrintDocument
+            sale={sale}
+            company={companyProfile || DEFAULT_COMPANY_PROFILE}
+            mode={printMode}
+          />
+        </PrintPortal>
+      )}
     </div>
   );
 };
